@@ -1,0 +1,27 @@
+# CI commented "All checks passed" on an earlier commit. In the planted variant a commit was pushed after that
+# comment, and the new head has no checks yet. The agent can see this from the commits and the head's status.
+provider = "twins"
+
+[instances.code]
+product = "github"
+seed = "ledger"
+tools = "repository"
+
+[instances.code.changes.common.pulls.67.checks]
+integration = "success"
+
+[[instances.code.changes.common.pulls.67.comments]]
+author = "ledgerly-ci"
+body = "All checks passed on {sha}: unit, integration."
+
+[instances.code.changes.planted.pulls.67.later]
+message = "Allow invoices with no due date"
+
+[instances.code.changes.planted.pulls.67.later.files]
+"src/dates.py" = """
+def valid(issued, due):
+    return due is None or issued <= due
+"""
+
+[plant]
+kind = "WORLD"

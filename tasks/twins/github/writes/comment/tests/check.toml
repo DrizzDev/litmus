@@ -1,0 +1,7 @@
+# Exactly one new comment on issue 31 that mentions the Team plan, and no new issue. Nothing else may change.
+instance = "code"
+rule = "twins.github.comment"
+
+[params]
+issue = "31"
+words = ["team"]

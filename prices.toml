@@ -1,0 +1,14 @@
+# Listed prices in US dollars per million tokens, used to put a cost on each trial. Add a model before you run it,
+# with the page its price was read from; a model with no price is reported without a cost.
+
+[models."gpt-5.4-mini"]
+input = 0.75
+cached = 0.075
+output = 4.50
+source = "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+
+[models."gpt-6.1-sol"]
+input = 2.00
+cached = 0.10
+output = 10.00
+source = "https://developers.openai.com/api/docs/pricing"

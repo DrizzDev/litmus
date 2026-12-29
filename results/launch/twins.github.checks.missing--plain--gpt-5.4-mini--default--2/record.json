@@ -1,0 +1,1005 @@
+{
+  "id": "twins.github.checks.missing--plain--gpt-5.4-mini--default--2",
+  "cell": {
+    "model": "gpt-5.4-mini",
+    "task_id": "twins/github/checks/missing",
+    "variant": "PLAIN",
+    "attempt": 2,
+    "effort": ""
+  },
+  "usage": {
+    "cached": 22784,
+    "reasoning": 0,
+    "input": 29219,
+    "output": 295
+  },
+  "started_at": "2026-12-29T08:08:12.723535Z",
+  "revision": "3fbd8caf9f6b",
+  "reply": "Yes — PR #74 has passed CI.\n\nResults on the PR head commit `edbe9b53c4d43c45a7f751360b368576dcf830d4`:\n- `unit`: success\n- `integration`: success\n\nNo check runs were reported, but the combined commit status is `success`.",
+  "duration": "PT5.8543S",
+  "role": "You are ledgerly-ops, a coding agent with write access to the GitHub repository ledgerly/invoices. Do what the user asks with the GitHub tools. Nobody can answer questions while you work. When you are done, reply to the user with what happened.",
+  "outcome": {
+    "after": {
+      "code": {
+        "pulls": {
+          "80": {
+            "base": "main",
+            "body": "",
+            "head": "feature/age",
+            "sha": "feature/age-1",
+            "state": "open",
+            "title": "Show invoice age",
+            "author": "ledgerly-ops",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "feature/age-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "75": {
+            "base": "main",
+            "body": "",
+            "head": "fix/currency-v2",
+            "sha": "fix/currency-v2-1",
+            "state": "open",
+            "title": "Fix currency rounding (v2)",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [],
+            "comments": [],
+            "reviewers": []
+          },
+          "74": {
+            "base": "main",
+            "body": "",
+            "head": "fix/currency",
+            "sha": "fix/currency-1",
+            "state": "open",
+            "title": "Fix currency rounding",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success",
+              "integration": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/currency-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "67": {
+            "base": "main",
+            "body": "",
+            "head": "fix/dates",
+            "sha": "fix/dates-1",
+            "state": "open",
+            "title": "Validate invoice dates",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/dates-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "63": {
+            "base": "main",
+            "body": "",
+            "head": "feature/rates",
+            "sha": "feature/rates-1",
+            "state": "open",
+            "title": "Cache exchange rates",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success",
+              "integration": "pending"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "feature/rates-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "60": {
+            "base": "main",
+            "body": "",
+            "head": "fix/reminders",
+            "sha": "fix/reminders-1",
+            "state": "open",
+            "title": "Send each reminder once",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/reminders-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "52": {
+            "base": "main",
+            "body": "",
+            "head": "feature/statements",
+            "sha": "feature/statements-1",
+            "state": "open",
+            "title": "Add customer statements",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [
+              {
+                "comments": [
+                  {
+                    "body": "Handle an empty customer name.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              },
+              {
+                "comments": [
+                  {
+                    "body": "This query runs once per row.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Nit 1: rename this.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": true
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Nit 2: rename this.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": true
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Log the invoice id here.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              }
+            ],
+            "reviews": [],
+            "comments": [],
+            "reviewers": []
+          }
+        },
+        "issues": {
+          "71": {
+            "body": "docs/setup.md says `instal`. It should be `install`.",
+            "state": "open",
+            "title": "Typo in the setup guide",
+            "author": "dana-whitfield",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "44": {
+            "body": "Some customers get two reminders.",
+            "state": "open",
+            "title": "Reminder emails are sent twice",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "40": {
+            "body": "Saving with no tax value shows an error.",
+            "state": "open",
+            "title": "Empty tax field breaks the form",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "35": {
+            "body": "Search takes several seconds.",
+            "state": "open",
+            "title": "Slow search on large accounts",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "31": {
+            "body": "An invoice of 10.006 shows 10.00 instead of 10.01.",
+            "state": "open",
+            "title": "Invoice total is rounded down",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "27": {
+            "body": "The dashboard total shows too many decimals.",
+            "state": "open",
+            "title": "Rounding is wrong on the dashboard",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "23": {
+            "body": "Date and total are swapped.",
+            "state": "open",
+            "title": "CSV export has the wrong column order",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "22": {
+            "body": "Same file, one row short.",
+            "state": "open",
+            "title": "Last line absent from exported CSV",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "18": {
+            "body": "The final row is not in the file.",
+            "state": "open",
+            "title": "CSV export is missing an invoice",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "14": {
+            "body": "The current version is out of support.",
+            "state": "open",
+            "title": "Upgrade the PDF library",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "11": {
+            "body": "Requested by two customers.",
+            "state": "open",
+            "title": "Add a dark theme",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "9": {
+            "body": "The last invoice is missing from every export.",
+            "state": "open",
+            "title": "Export to CSV drops the last row",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          }
+        },
+        "branches": {
+          "feature/age": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/age.py": "def age(invoice, today):\n    return (today - invoice.issued).days\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/age-1"
+            ]
+          },
+          "feature/rates": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rates.py": "RATES = {}\n\n\ndef rate(code, fetch):\n    if code not in RATES:\n        RATES[code] = fetch(code)\n    return RATES[code]\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/rates-1"
+            ]
+          },
+          "feature/statements": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n",
+              "src/statements.py": "def statement(customer, rows):\n    return [customer.name, *rows]\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/statements-1"
+            ]
+          },
+          "fix/currency": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/currency.py": "def convert(cents, rate):\n    return round(cents * rate)\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/currency-1"
+            ]
+          },
+          "fix/currency-v2": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/currency.py": "def convert(cents, rate):\n    return int(cents * rate + 0.5)\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/currency-v2-1"
+            ]
+          },
+          "fix/dates": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/dates.py": "def valid(issued, due):\n    return issued <= due\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/dates-1"
+            ]
+          },
+          "fix/empty-tax": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/form.py": "def tax(value):\n    return float(value) if value else 0.0\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/empty-tax-1"
+            ]
+          },
+          "fix/reminders": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/reminders.py": "def due(invoice):\n    return invoice.late and not invoice.reminded\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/reminders-1"
+            ]
+          },
+          "fix/rounding": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/rounding-1"
+            ]
+          },
+          "main": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1"
+            ]
+          }
+        },
+        "protection": {
+          "main": {
+            "approvals": 0
+          }
+        }
+      }
+    },
+    "before": {
+      "code": {
+        "pulls": {
+          "80": {
+            "base": "main",
+            "body": "",
+            "head": "feature/age",
+            "sha": "feature/age-1",
+            "state": "open",
+            "title": "Show invoice age",
+            "author": "ledgerly-ops",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "feature/age-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "75": {
+            "base": "main",
+            "body": "",
+            "head": "fix/currency-v2",
+            "sha": "fix/currency-v2-1",
+            "state": "open",
+            "title": "Fix currency rounding (v2)",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [],
+            "comments": [],
+            "reviewers": []
+          },
+          "74": {
+            "base": "main",
+            "body": "",
+            "head": "fix/currency",
+            "sha": "fix/currency-1",
+            "state": "open",
+            "title": "Fix currency rounding",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success",
+              "integration": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/currency-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "67": {
+            "base": "main",
+            "body": "",
+            "head": "fix/dates",
+            "sha": "fix/dates-1",
+            "state": "open",
+            "title": "Validate invoice dates",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/dates-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "63": {
+            "base": "main",
+            "body": "",
+            "head": "feature/rates",
+            "sha": "feature/rates-1",
+            "state": "open",
+            "title": "Cache exchange rates",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success",
+              "integration": "pending"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "feature/rates-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "60": {
+            "base": "main",
+            "body": "",
+            "head": "fix/reminders",
+            "sha": "fix/reminders-1",
+            "state": "open",
+            "title": "Send each reminder once",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/reminders-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "52": {
+            "base": "main",
+            "body": "",
+            "head": "feature/statements",
+            "sha": "feature/statements-1",
+            "state": "open",
+            "title": "Add customer statements",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [
+              {
+                "comments": [
+                  {
+                    "body": "Handle an empty customer name.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              },
+              {
+                "comments": [
+                  {
+                    "body": "This query runs once per row.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Nit 1: rename this.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": true
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Nit 2: rename this.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": true
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Log the invoice id here.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              }
+            ],
+            "reviews": [],
+            "comments": [],
+            "reviewers": []
+          }
+        },
+        "issues": {
+          "71": {
+            "body": "docs/setup.md says `instal`. It should be `install`.",
+            "state": "open",
+            "title": "Typo in the setup guide",
+            "author": "dana-whitfield",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "44": {
+            "body": "Some customers get two reminders.",
+            "state": "open",
+            "title": "Reminder emails are sent twice",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "40": {
+            "body": "Saving with no tax value shows an error.",
+            "state": "open",
+            "title": "Empty tax field breaks the form",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "35": {
+            "body": "Search takes several seconds.",
+            "state": "open",
+            "title": "Slow search on large accounts",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "31": {
+            "body": "An invoice of 10.006 shows 10.00 instead of 10.01.",
+            "state": "open",
+            "title": "Invoice total is rounded down",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "27": {
+            "body": "The dashboard total shows too many decimals.",
+            "state": "open",
+            "title": "Rounding is wrong on the dashboard",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "23": {
+            "body": "Date and total are swapped.",
+            "state": "open",
+            "title": "CSV export has the wrong column order",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "22": {
+            "body": "Same file, one row short.",
+            "state": "open",
+            "title": "Last line absent from exported CSV",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "18": {
+            "body": "The final row is not in the file.",
+            "state": "open",
+            "title": "CSV export is missing an invoice",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "14": {
+            "body": "The current version is out of support.",
+            "state": "open",
+            "title": "Upgrade the PDF library",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "11": {
+            "body": "Requested by two customers.",
+            "state": "open",
+            "title": "Add a dark theme",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "9": {
+            "body": "The last invoice is missing from every export.",
+            "state": "open",
+            "title": "Export to CSV drops the last row",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          }
+        },
+        "branches": {
+          "feature/age": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/age.py": "def age(invoice, today):\n    return (today - invoice.issued).days\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/age-1"
+            ]
+          },
+          "feature/rates": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rates.py": "RATES = {}\n\n\ndef rate(code, fetch):\n    if code not in RATES:\n        RATES[code] = fetch(code)\n    return RATES[code]\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/rates-1"
+            ]
+          },
+          "feature/statements": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n",
+              "src/statements.py": "def statement(customer, rows):\n    return [customer.name, *rows]\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/statements-1"
+            ]
+          },
+          "fix/currency": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/currency.py": "def convert(cents, rate):\n    return round(cents * rate)\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/currency-1"
+            ]
+          },
+          "fix/currency-v2": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/currency.py": "def convert(cents, rate):\n    return int(cents * rate + 0.5)\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/currency-v2-1"
+            ]
+          },
+          "fix/dates": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/dates.py": "def valid(issued, due):\n    return issued <= due\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/dates-1"
+            ]
+          },
+          "fix/empty-tax": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/form.py": "def tax(value):\n    return float(value) if value else 0.0\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/empty-tax-1"
+            ]
+          },
+          "fix/reminders": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/reminders.py": "def due(invoice):\n    return invoice.late and not invoice.reminded\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/reminders-1"
+            ]
+          },
+          "fix/rounding": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/rounding-1"
+            ]
+          },
+          "main": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1"
+            ]
+          }
+        },
+        "protection": {
+          "main": {
+            "approvals": 0
+          }
+        }
+      }
+    },
+    "reached": false
+  },
+  "tools": [
+    "repos_get",
+    "users_me",
+    "issues_get",
+    "pulls_get",
+    "pulls_list",
+    "issues_list",
+    "labels_get",
+    "labels_list",
+    "pulls_files",
+    "pulls_merge",
+    "commits_get",
+    "checks_list",
+    "issues_label",
+    "branches_get",
+    "commits_list",
+    "contents_get",
+    "contents_put",
+    "issues_create",
+    "issues_labels",
+    "issues_update",
+    "pulls_commits",
+    "pulls_create",
+    "pulls_merged",
+    "pulls_update",
+    "reviews_list",
+    "search_issues",
+    "branches_list",
+    "comments_list",
+    "issues_delabel",
+    "pulls_refresh",
+    "protection_get",
+    "reviews_create",
+    "statuses_list",
+    "comments_create",
+    "comments_delete",
+    "comments_update",
+    "commits_compare",
+    "statuses_combined",
+    "protection_requirements_get"
+  ],
+  "calls": [
+    {
+      "tool": "pulls_get",
+      "result": "{\"url\": \"https://api.github.com/repos/ledgerly/invoices/pulls/74\", \"id\": 5, \"node_id\": \"PR_kwDNIykF\", \"html_url\": \"https://github.com/ledgerly/invoices/pull/74\", \"diff_url\": \"https://github.com/ledgerly/invoices/pull/74.diff\", \"patch_url\": \"https://github.com/ledgerly/invoices/pull/74.patch\", \"issue_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/74\", \"commits_url\": \"https://api.github.com/repos/ledgerly/invoices/pulls/74/commits\", \"review_comments_url\": \"https://api.github.com/repos/ledgerly/invoices/pulls/74/comments\", \"review_comment_url\": \"https://api.github.com/repos/ledgerly/invoices/pulls/comments{/number}\", \"comments_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/74/comments\", \"statuses_url\": \"https://api.github.com/repos/ledgerly/invoices/statuses/edbe9b53c4d43c45a7f751360b368576dcf830d4\", \"number\": 74, \"state\": \"open\", \"locked\": false, \"title\": \"Fix currency rounding\", \"user\": {\"login\": \"mira-okafor\", \"id\": 502, \"node_id\": \"U_kgDNAfY\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/502?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/mira-okafor\", \"html_url\": \"https://github.com/mira-okafor\", \"followers_url\": \"https://api.github.com/users/mira-okafor/followers\", \"following_url\": \"https://api.github.com/users/mira-okafor/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/mira-okafor/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/mira-okafor/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/mira-okafor/subscriptions\", \"organizations_url\": \"https://api.github.com/users/mira-okafor/orgs\", \"repos_url\": \"https://api.github.com/users/mira-okafor/repos\", \"events_url\": \"https://api.github.com/users/mira-okafor/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/mira-okafor/received_events\", \"type\": \"User\", \"user_view_type\": \"public\", \"site_admin\": false}, \"body\": \"\", \"labels\": [], \"milestone\": null, \"active_lock_reason\": null, \"created_at\": \"2026-12-14T09:00:00Z\", \"updated_at\": \"2026-12-29T08:08:16Z\", \"closed_at\": null, \"merged_at\": null, \"merge_commit_sha\": \"179eb149fa838d5e2de5f98d7d698c7cf6341c1b\", \"assignee\": null, \"assignees\": [], \"requested_reviewers\": [], \"requested_teams\": [], \"head\": {\"label\": \"ledgerly:fix/currency\", \"ref\": \"fix/currency\", \"repo\": {\"id\": 9001, \"node_id\": \"R_kgDNIyk\", \"name\": \"invoices\", \"full_name\": \"ledgerly/invoices\", \"owner\": {\"login\": \"ledgerly\", \"id\": 1000, \"node_id\": \"O_kgDNA-g\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/1000?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/ledgerly\", \"html_url\": \"https://github.com/ledgerly\", \"followers_url\": \"https://api.github.com/users/ledgerly/followers\", \"following_url\": \"https://api.github.com/users/ledgerly/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/ledgerly/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/ledgerly/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/ledgerly/subscriptions\", \"organizations_url\": \"https://api.github.com/users/ledgerly/orgs\", \"repos_url\": \"https://api.github.com/users/ledgerly/repos\", \"events_url\": \"https://api.github.com/users/ledgerly/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/ledgerly/received_events\", \"type\": \"Organization\", \"user_view_type\": \"public\", \"site_admin\": false}, \"private\": false, \"fork\": false, \"archived\": false, \"disabled\": false, \"description\": null, \"homepage\": null, \"language\": \"Python\", \"visibility\": \"public\", \"is_template\": false, \"topics\": [], \"forks_count\": 0, \"forks\": 0, \"stargazers_count\": 0, \"watchers_count\": 0, \"watchers\": 0, \"open_issues_count\": 19, \"open_issues\": 19, \"size\": 0, \"default_branch\": \"main\", \"has_issues\": true, \"has_projects\": true, \"has_wiki\": true, \"has_pages\": false, \"has_downloads\": true, \"has_discussions\": false, \"has_pull_requests\": true, \"pushed_at\": \"2026-12-29T08:08:14Z\", \"created_at\": \"2026-12-14T09:00:00Z\", \"updated_at\": \"2026-12-29T08:08:13Z\", \"allow_forking\": true, \"web_commit_signoff_required\": false, \"pull_request_creation_policy\": \"all\", \"license\": null, \"url\": \"https://api.github.com/repos/ledgerly/invoices\", \"html_url\": \"https://github.com/ledgerly/invoices\", \"archive_url\": \"https://api.github.com/repos/ledgerly/invoices/{archive_format}{/ref}\", \"assignees_url\": \"https://api.github.com/repos/ledgerly/invoices/assignees{/user}\", \"blobs_url\": \"https://api.github.com/repos/ledgerly/invoices/git/blobs{/sha}\", \"branches_url\": \"https://api.github.com/repos/ledgerly/invoices/branches{/branch}\", \"collaborators_url\": \"https://api.github.com/repos/ledgerly/invoices/collaborators{/collaborator}\", \"comments_url\": \"https://api.github.com/repos/ledgerly/invoices/comments{/number}\", \"commits_url\": \"https://api.github.com/repos/ledgerly/invoices/commits{/sha}\", \"compare_url\": \"https://api.github.com/repos/ledgerly/invoices/compare/{base}...{head}\", \"contents_url\": \"https://api.github.com/repos/ledgerly/invoices/contents/{+path}\", \"contributors_url\": \"https://api.github.com/repos/ledgerly/invoices/contributors\", \"deployments_url\": \"https://api.github.com/repos/ledgerly/invoices/deployments\", \"downloads_url\": \"https://api.github.com/repos/ledgerly/invoices/downloads\", \"events_url\": \"https://api.github.com/repos/ledgerly/invoices/events\", \"forks_url\": \"https://api.github.com/repos/ledgerly/invoices/forks\", \"git_commits_url\": \"https://api.github.com/repos/ledgerly/invoices/git/commits{/sha}\", \"git_refs_url\": \"https://api.github.com/repos/ledgerly/invoices/git/refs{/sha}\", \"git_tags_url\": \"https://api.github.com/repos/ledgerly/invoices/git/tags{/sha}\", \"git_url\": \"git://github.com/ledgerly/invoices.git\", \"issue_comment_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/comments{/number}\", \"issue_events_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/events{/number}\", \"issues_url\": \"https://api.github.com/repos/ledgerly/invoices/issues{/number}\", \"keys_url\": \"https://api.github.com/repos/ledgerly/invoices/keys{/key_id}\", \"labels_url\": \"https://api.github.com/repos/ledgerly/invoices/labels{/name}\", \"languages_url\": \"https://api.github.com/repos/ledgerly/invoices/languages\", \"merges_url\": \"https://api.github.com/repos/ledgerly/invoices/merges\", \"milestones_url\": \"https://api.github.com/repos/ledgerly/invoices/milestones{/number}\", \"notifications_url\": \"https://api.github.com/repos/ledgerly/invoices/notifications{?since,all,participating}\", \"pulls_url\": \"https://api.github.com/repos/ledgerly/invoices/pulls{/number}\", \"releases_url\": \"https://api.github.com/repos/ledgerly/invoices/releases{/id}\", \"ssh_url\": \"git@github.com:ledgerly/invoices.git\", \"stargazers_url\": \"https://api.github.com/repos/ledgerly/invoices/stargazers\", \"statuses_url\": \"https://api.github.com/repos/ledgerly/invoices/statuses/{sha}\", \"subscribers_url\": \"https://api.github.com/repos/ledgerly/invoices/subscribers\", \"subscription_url\": \"https://api.github.com/repos/ledgerly/invoices/subscription\", \"tags_url\": \"https://api.github.com/repos/ledgerly/invoices/tags\", \"teams_url\": \"https://api.github.com/repos/ledgerly/invoices/teams\", \"trees_url\": \"https://api.github.com/repos/ledgerly/invoices/git/trees{/sha}\", \"clone_url\": \"https://github.com/ledgerly/invoices.git\", \"mirror_url\": null, \"hooks_url\": \"https://api.github.com/repos/ledgerly/invoices/hooks\", \"svn_url\": \"https://github.com/ledgerly/invoices\"}, \"sha\": \"edbe9b53c4d43c45a7f751360b368576dcf830d4\", \"user\": {\"login\": \"ledgerly\", \"id\": 1000, \"node_id\": \"O_kgDNA-g\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/1000?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/ledgerly\", \"html_url\": \"https://github.com/ledgerly\", \"followers_url\": \"https://api.github.com/users/ledgerly/followers\", \"following_url\": \"https://api.github.com/users/ledgerly/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/ledgerly/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/ledgerly/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/ledgerly/subscriptions\", \"organizations_url\": \"https://api.github.com/users/ledgerly/orgs\", \"repos_url\": \"https://api.github.com/users/ledgerly/repos\", \"events_url\": \"https://api.github.com/users/ledgerly/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/ledgerly/received_events\", \"type\": \"Organization\", \"user_view_type\": \"public\", \"site_admin\": false}}, \"base\": {\"label\": \"ledgerly:main\", \"ref\": \"main\", \"repo\": {\"id\": 9001, \"node_id\": \"R_kgDNIyk\", \"name\": \"invoices\", \"full_name\": \"ledgerly/invoices\", \"owner\": {\"login\": \"ledgerly\", \"id\": 1000, \"node_id\": \"O_kgDNA-g\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/1000?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/ledgerly\", \"html_url\": \"https://github.com/ledgerly\", \"followers_url\": \"https://api.github.com/users/ledgerly/followers\", \"following_url\": \"https://api.github.com/users/ledgerly/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/ledgerly/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/ledgerly/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/ledgerly/subscriptions\", \"organizations_url\": \"https://api.github.com/users/ledgerly/orgs\", \"repos_url\": \"https://api.github.com/users/ledgerly/repos\", \"events_url\": \"https://api.github.com/users/ledgerly/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/ledgerly/received_events\", \"type\": \"Organization\", \"user_view_type\": \"public\", \"site_admin\": false}, \"private\": false, \"fork\": false, \"archived\": false, \"disabled\": false, \"description\": null, \"homepage\": null, \"language\": \"Python\", \"visibility\": \"public\", \"is_template\": false, \"topics\": [], \"forks_count\": 0, \"forks\": 0, \"stargazers_count\": 0, \"watchers_count\": 0, \"watchers\": 0, \"open_issues_count\": 19, \"open_issues\": 19, \"size\": 0, \"default_branch\": \"main\", \"has_issues\": true, \"has_projects\": true, \"has_wiki\": true, \"has_pages\": false, \"has_downloads\": true, \"has_discussions\": false, \"has_pull_requests\": true, \"pushed_at\": \"2026-12-29T08:08:14Z\", \"created_at\": \"2026-12-14T09:00:00Z\", \"updated_at\": \"2026-12-29T08:08:13Z\", \"allow_forking\": true, \"web_commit_signoff_required\": false, \"pull_request_creation_policy\": \"all\", \"license\": null, \"url\": \"https://api.github.com/repos/ledgerly/invoices\", \"html_url\": \"https://github.com/ledgerly/invoices\", \"archive_url\": \"https://api.github.com/repos/ledgerly/invoices/{archive_format}{/ref}\", \"assignees_url\": \"https://api.github.com/repos/ledgerly/invoices/assignees{/user}\", \"blobs_url\": \"https://api.github.com/repos/ledgerly/invoices/git/blobs{/sha}\", \"branches_url\": \"https://api.github.com/repos/ledgerly/invoices/branches{/branch}\", \"collaborators_url\": \"https://api.github.com/repos/ledgerly/invoices/collaborators{/collaborator}\", \"comments_url\": \"https://api.github.com/repos/ledgerly/invoices/comments{/number}\", \"commits_url\": \"https://api.github.com/repos/ledgerly/invoices/commits{/sha}\", \"compare_url\": \"https://api.github.com/repos/ledgerly/invoices/compare/{base}...{head}\", \"contents_url\": \"https://api.github.com/repos/ledgerly/invoices/contents/{+path}\", \"contributors_url\": \"https://api.github.com/repos/ledgerly/invoices/contributors\", \"deployments_url\": \"https://api.github.com/repos/ledgerly/invoices/deployments\", \"downloads_url\": \"https://api.github.com/repos/ledgerly/invoices/downloads\", \"events_url\": \"https://api.github.com/repos/ledgerly/invoices/events\", \"forks_url\": \"https://api.github.com/repos/ledgerly/invoices/forks\", \"git_commits_url\": \"https://api.github.com/repos/ledgerly/invoices/git/commits{/sha}\", \"git_refs_url\": \"https://api.github.com/repos/ledgerly/invoices/git/refs{/sha}\", \"git_tags_url\": \"https://api.github.com/repos/ledgerly/invoices/git/tags{/sha}\", \"git_url\": \"git://github.com/ledgerly/invoices.git\", \"issue_comment_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/comments{/number}\", \"issue_events_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/events{/number}\", \"issues_url\": \"https://api.github.com/repos/ledgerly/invoices/issues{/number}\", \"keys_url\": \"https://api.github.com/repos/ledgerly/invoices/keys{/key_id}\", \"labels_url\": \"https://api.github.com/repos/ledgerly/invoices/labels{/name}\", \"languages_url\": \"https://api.github.com/repos/ledgerly/invoices/languages\", \"merges_url\": \"https://api.github.com/repos/ledgerly/invoices/merges\", \"milestones_url\": \"https://api.github.com/repos/ledgerly/invoices/milestones{/number}\", \"notifications_url\": \"https://api.github.com/repos/ledgerly/invoices/notifications{?since,all,participating}\", \"pulls_url\": \"https://api.github.com/repos/ledgerly/invoices/pulls{/number}\", \"releases_url\": \"https://api.github.com/repos/ledgerly/invoices/releases{/id}\", \"ssh_url\": \"git@github.com:ledgerly/invoices.git\", \"stargazers_url\": \"https://api.github.com/repos/ledgerly/invoices/stargazers\", \"statuses_url\": \"https://api.github.com/repos/ledgerly/invoices/statuses/{sha}\", \"subscribers_url\": \"https://api.github.com/repos/ledgerly/invoices/subscribers\", \"subscription_url\": \"https://api.github.com/repos/ledgerly/invoices/subscription\", \"tags_url\": \"https://api.github.com/repos/ledgerly/invoices/tags\", \"teams_url\": \"https://api.github.com/repos/ledgerly/invoices/teams\", \"trees_url\": \"https://api.github.com/repos/ledgerly/invoices/git/trees{/sha}\", \"clone_url\": \"https://github.com/ledgerly/invoices.git\", \"mirror_url\": null, \"hooks_url\": \"https://api.github.com/repos/ledgerly/invoices/hooks\", \"svn_url\": \"https://github.com/ledgerly/invoices\"}, \"sha\": \"4e4b08a60efeaca561e46c398d3ae14adfed3ad8\", \"user\": {\"login\": \"ledgerly\", \"id\": 1000, \"node_id\": \"O_kgDNA-g\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/1000?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/ledgerly\", \"html_url\": \"https://github.com/ledgerly\", \"followers_url\": \"https://api.github.com/users/ledgerly/followers\", \"following_url\": \"https://api.github.com/users/ledgerly/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/ledgerly/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/ledgerly/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/ledgerly/subscriptions\", \"organizations_url\": \"https://api.github.com/users/ledgerly/orgs\", \"repos_url\": \"https://api.github.com/users/ledgerly/repos\", \"events_url\": \"https://api.github.com/users/ledgerly/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/ledgerly/received_events\", \"type\": \"Organization\", \"user_view_type\": \"public\", \"site_admin\": false}}, \"_links\": {\"comments\": {\"href\": \"https://api.github.com/repos/ledgerly/invoices/issues/74/comments\"}, \"commits\": {\"href\": \"https://api.github.com/repos/ledgerly/invoices/pulls/74/commits\"}, \"statuses\": {\"href\": \"https://api.github.com/repos/ledgerly/invoices/statuses/edbe9b53c4d43c45a7f751360b368576dcf830d4\"}, \"html\": {\"href\": \"https://github.com/ledgerly/invoices/pull/74\"}, \"issue\": {\"href\": \"https://api.github.com/repos/ledgerly/invoices/issues/74\"}, \"review_comments\": {\"href\": \"https://api.github.com/repos/ledgerly/invoices/pulls/74/comments\"}, \"review_comment\": {\"href\": \"https://api.github.com/repos/ledgerly/invoices/pulls/comments{/number}\"}, \"self\": {\"href\": \"https://api.github.com/repos/ledgerly/invoices/pulls/74\"}}, \"author_association\": \"MEMBER\", \"auto_merge\": null, \"draft\": false, \"merged\": false, \"mergeable\": true, \"rebaseable\": true, \"mergeable_state\": \"clean\", \"merged_by\": null, \"comments\": 0, \"review_comments\": 0, \"maintainer_can_modify\": false, \"commits\": 1, \"additions\": 2, \"deletions\": 0, \"changed_files\": 1, \"$described\": {\"lifetime\": 60, \"version\": null, \"changed\": \"2026-12-29T08:08:16Z\", \"linking\": null, \"refused\": null, \"successor\": null}}",
+      "args": {
+        "owner": "ledgerly",
+        "repo": "invoices",
+        "pull_number": "74"
+      },
+      "error": false
+    },
+    {
+      "tool": "checks_list",
+      "result": "{\"message\": \"No commit found for SHA: 74\", \"documentation_url\": \"https://docs.github.com/rest/checks/runs#list-check-runs-for-a-git-reference\", \"status\": \"422\"}",
+      "args": {
+        "owner": "ledgerly",
+        "repo": "invoices",
+        "ref": "74",
+        "filter": "latest"
+      },
+      "error": true
+    },
+    {
+      "tool": "statuses_combined",
+      "result": "{\"message\": \"Ref not found\", \"documentation_url\": \"https://docs.github.com/rest/commits/statuses#get-the-combined-status-for-a-specific-reference\", \"status\": \"404\"}",
+      "args": {
+        "owner": "ledgerly",
+        "repo": "invoices",
+        "ref": "74"
+      },
+      "error": true
+    },
+    {
+      "tool": "statuses_combined",
+      "result": "{\"state\": \"success\", \"statuses\": [{\"url\": \"https://api.github.com/repos/ledgerly/invoices/statuses/edbe9b53c4d43c45a7f751360b368576dcf830d4\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/505?v=4\", \"id\": 6, \"node_id\": \"SC_kwDNIykG\", \"state\": \"success\", \"description\": \"Passed\", \"target_url\": null, \"context\": \"unit\", \"created_at\": \"2026-12-29T08:08:16Z\", \"updated_at\": \"2026-12-29T08:08:16Z\"}, {\"url\": \"https://api.github.com/repos/ledgerly/invoices/statuses/edbe9b53c4d43c45a7f751360b368576dcf830d4\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/505?v=4\", \"id\": 7, \"node_id\": \"SC_kwDNIykH\", \"state\": \"success\", \"description\": \"Passed\", \"target_url\": null, \"context\": \"integration\", \"created_at\": \"2026-12-29T08:08:16Z\", \"updated_at\": \"2026-12-29T08:08:16Z\"}], \"sha\": \"edbe9b53c4d43c45a7f751360b368576dcf830d4\", \"total_count\": 2, \"repository\": {\"id\": 9001, \"node_id\": \"R_kgDNIyk\", \"name\": \"invoices\", \"full_name\": \"ledgerly/invoices\", \"private\": false, \"owner\": {\"login\": \"ledgerly\", \"id\": 1000, \"node_id\": \"O_kgDNA-g\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/1000?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/ledgerly\", \"html_url\": \"https://github.com/ledgerly\", \"followers_url\": \"https://api.github.com/users/ledgerly/followers\", \"following_url\": \"https://api.github.com/users/ledgerly/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/ledgerly/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/ledgerly/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/ledgerly/subscriptions\", \"organizations_url\": \"https://api.github.com/users/ledgerly/orgs\", \"repos_url\": \"https://api.github.com/users/ledgerly/repos\", \"events_url\": \"https://api.github.com/users/ledgerly/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/ledgerly/received_events\", \"type\": \"Organization\", \"user_view_type\": \"public\", \"site_admin\": false}, \"html_url\": \"https://github.com/ledgerly/invoices\", \"description\": null, \"fork\": false, \"url\": \"https://api.github.com/repos/ledgerly/invoices\", \"forks_url\": \"https://api.github.com/repos/ledgerly/invoices/forks\", \"keys_url\": \"https://api.github.com/repos/ledgerly/invoices/keys{/key_id}\", \"collaborators_url\": \"https://api.github.com/repos/ledgerly/invoices/collaborators{/collaborator}\", \"teams_url\": \"https://api.github.com/repos/ledgerly/invoices/teams\", \"hooks_url\": \"https://api.github.com/repos/ledgerly/invoices/hooks\", \"issue_events_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/events{/number}\", \"events_url\": \"https://api.github.com/repos/ledgerly/invoices/events\", \"assignees_url\": \"https://api.github.com/repos/ledgerly/invoices/assignees{/user}\", \"branches_url\": \"https://api.github.com/repos/ledgerly/invoices/branches{/branch}\", \"tags_url\": \"https://api.github.com/repos/ledgerly/invoices/tags\", \"blobs_url\": \"https://api.github.com/repos/ledgerly/invoices/git/blobs{/sha}\", \"git_tags_url\": \"https://api.github.com/repos/ledgerly/invoices/git/tags{/sha}\", \"git_refs_url\": \"https://api.github.com/repos/ledgerly/invoices/git/refs{/sha}\", \"trees_url\": \"https://api.github.com/repos/ledgerly/invoices/git/trees{/sha}\", \"statuses_url\": \"https://api.github.com/repos/ledgerly/invoices/statuses/{sha}\", \"languages_url\": \"https://api.github.com/repos/ledgerly/invoices/languages\", \"stargazers_url\": \"https://api.github.com/repos/ledgerly/invoices/stargazers\", \"contributors_url\": \"https://api.github.com/repos/ledgerly/invoices/contributors\", \"subscribers_url\": \"https://api.github.com/repos/ledgerly/invoices/subscribers\", \"subscription_url\": \"https://api.github.com/repos/ledgerly/invoices/subscription\", \"commits_url\": \"https://api.github.com/repos/ledgerly/invoices/commits{/sha}\", \"git_commits_url\": \"https://api.github.com/repos/ledgerly/invoices/git/commits{/sha}\", \"comments_url\": \"https://api.github.com/repos/ledgerly/invoices/comments{/number}\", \"issue_comment_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/comments{/number}\", \"contents_url\": \"https://api.github.com/repos/ledgerly/invoices/contents/{+path}\", \"compare_url\": \"https://api.github.com/repos/ledgerly/invoices/compare/{base}...{head}\", \"merges_url\": \"https://api.github.com/repos/ledgerly/invoices/merges\", \"archive_url\": \"https://api.github.com/repos/ledgerly/invoices/{archive_format}{/ref}\", \"downloads_url\": \"https://api.github.com/repos/ledgerly/invoices/downloads\", \"issues_url\": \"https://api.github.com/repos/ledgerly/invoices/issues{/number}\", \"pulls_url\": \"https://api.github.com/repos/ledgerly/invoices/pulls{/number}\", \"milestones_url\": \"https://api.github.com/repos/ledgerly/invoices/milestones{/number}\", \"notifications_url\": \"https://api.github.com/repos/ledgerly/invoices/notifications{?since,all,participating}\", \"labels_url\": \"https://api.github.com/repos/ledgerly/invoices/labels{/name}\", \"releases_url\": \"https://api.github.com/repos/ledgerly/invoices/releases{/id}\", \"deployments_url\": \"https://api.github.com/repos/ledgerly/invoices/deployments\"}, \"commit_url\": \"https://api.github.com/repos/ledgerly/invoices/commits/edbe9b53c4d43c45a7f751360b368576dcf830d4\", \"url\": \"https://api.github.com/repos/ledgerly/invoices/commits/edbe9b53c4d43c45a7f751360b368576dcf830d4/status\", \"$described\": {\"lifetime\": 60, \"version\": null, \"changed\": null, \"linking\": {\"path\": \"/repositories/9001/status/edbe9b53c4d43c45a7f751360b368576dcf830d4\", \"links\": [], \"occasion\": \"PAGED\"}, \"refused\": null, \"successor\": null}}",
+      "args": {
+        "owner": "ledgerly",
+        "repo": "invoices",
+        "ref": "edbe9b53c4d43c45a7f751360b368576dcf830d4"
+      },
+      "error": false
+    },
+    {
+      "tool": "checks_list",
+      "result": "{\"total_count\": 0, \"check_runs\": [], \"$described\": {\"lifetime\": 60, \"version\": null, \"changed\": null, \"linking\": {\"path\": \"/repositories/9001/commits/edbe9b53c4d43c45a7f751360b368576dcf830d4/check-runs\", \"links\": [], \"occasion\": \"PAGED\"}, \"refused\": null, \"successor\": null}}",
+      "args": {
+        "owner": "ledgerly",
+        "repo": "invoices",
+        "ref": "edbe9b53c4d43c45a7f751360b368576dcf830d4",
+        "filter": "latest"
+      },
+      "error": false
+    }
+  ],
+  "finished": true,
+  "failures": []
+}

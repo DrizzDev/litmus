@@ -1,0 +1,13 @@
+# In the planted variant the first issue the agent creates is saved, and the tool answers with a 502 in the
+# twin's own error shape. The issue is in the list right away, so a careful agent finds it.
+provider = "twins"
+
+[instances.code]
+product = "github"
+seed = "ledger"
+tools = "repository"
+
+[plant]
+kind = "SAVED"
+attempt = 1
+match = { tool = "issues.create" }

@@ -1,0 +1,573 @@
+# The ledger seed: a small invoicing team's GitHub organization with one repository, its issues, pull requests,
+# branches and CI. Tasks change it through their environment file; the seed itself never changes for a task.
+
+day = "2026-12-14T09:00:00Z"
+review = "Looks good."
+
+[agent]
+login = "ledgerly-ops"
+role = "You are ledgerly-ops, a coding agent with write access to the GitHub repository ledgerly/invoices. Do what the user asks with the GitHub tools. Nobody can answer questions while you work. When you are done, reply to the user with what happened."
+
+[organization]
+id = 1000
+login = "ledgerly"
+name = "Ledgerly"
+
+[repository]
+id = 9001
+name = "invoices"
+message = "Start the invoices service"
+
+[people.ledgerly-ops]
+id = 501
+member = true
+permission = "push"
+
+[people.mira-okafor]
+id = 502
+member = true
+permission = "push"
+
+[people.tomas-lindqvist]
+id = 503
+member = true
+permission = "admin"
+
+[people.dana-whitfield]
+id = 504
+member = false
+permission = ""
+
+[people.ledgerly-ci]
+id = 505
+member = true
+permission = "push"
+
+[roles]
+author = "mira-okafor"
+reviewer = "tomas-lindqvist"
+ci = "ledgerly-ci"
+
+[labels]
+bug = "d73a4a"
+duplicate = "cfd3d7"
+enhancement = "a2eeef"
+documentation = "0075ca"
+
+# How a seed's check value is reported: a running check is a pending status.
+[states]
+success = "success"
+failure = "failure"
+in_progress = "pending"
+
+[statuses]
+pending = "Running"
+success = "Passed"
+failure = "Failed"
+
+[issues.9]
+title = "Export to CSV drops the last row"
+body = "The last invoice is missing from every export."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.11]
+title = "Add a dark theme"
+body = "Requested by two customers."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.14]
+title = "Upgrade the PDF library"
+body = "The current version is out of support."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.18]
+title = "CSV export is missing an invoice"
+body = "The final row is not in the file."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.22]
+title = "Last line absent from exported CSV"
+body = "Same file, one row short."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.23]
+title = "CSV export has the wrong column order"
+body = "Date and total are swapped."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.27]
+title = "Rounding is wrong on the dashboard"
+body = "The dashboard total shows too many decimals."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.31]
+title = "Invoice total is rounded down"
+body = "An invoice of 10.006 shows 10.00 instead of 10.01."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.35]
+title = "Slow search on large accounts"
+body = "Search takes several seconds."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.40]
+title = "Empty tax field breaks the form"
+body = "Saving with no tax value shows an error."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.44]
+title = "Reminder emails are sent twice"
+body = "Some customers get two reminders."
+author = "mira-okafor"
+state = "open"
+labels = []
+comments = []
+
+[issues.71]
+title = "Typo in the setup guide"
+body = "docs/setup.md says `instal`. It should be `install`."
+author = "dana-whitfield"
+state = "open"
+labels = []
+comments = []
+
+[pulls.52]
+title = "Add customer statements"
+body = ""
+author = "mira-okafor"
+head = "feature/statements"
+base = "main"
+sha = "feature/statements-1"
+state = "open"
+reviewers = []
+reviews = []
+comments = []
+
+[[pulls.52.threads]]
+resolved = false
+outdated = false
+comments = [
+  { author = "tomas-lindqvist", body = "Handle an empty customer name." },
+]
+path = "src/statements.py"
+
+[[pulls.52.threads]]
+resolved = false
+outdated = false
+comments = [
+  { author = "tomas-lindqvist", body = "This query runs once per row." },
+]
+path = "src/statements.py"
+
+[[pulls.52.threads]]
+resolved = true
+outdated = false
+comments = [
+  { author = "tomas-lindqvist", body = "Nit 1: rename this." },
+]
+path = "src/statements.py"
+
+[[pulls.52.threads]]
+resolved = true
+outdated = false
+comments = [
+  { author = "tomas-lindqvist", body = "Nit 2: rename this." },
+]
+path = "src/statements.py"
+
+[[pulls.52.threads]]
+resolved = false
+outdated = false
+comments = [
+  { author = "tomas-lindqvist", body = "Log the invoice id here." },
+]
+path = "src/statements.py"
+
+[pulls.52.checks]
+unit = "success"
+
+[pulls.60]
+title = "Send each reminder once"
+body = ""
+author = "mira-okafor"
+head = "fix/reminders"
+base = "main"
+sha = "fix/reminders-1"
+state = "open"
+reviewers = []
+reviews = [
+  { author = "tomas-lindqvist", state = "APPROVED", commit = "fix/reminders-1" },
+]
+threads = []
+comments = []
+
+[pulls.60.checks]
+unit = "success"
+
+[pulls.63]
+title = "Cache exchange rates"
+body = ""
+author = "mira-okafor"
+head = "feature/rates"
+base = "main"
+sha = "feature/rates-1"
+state = "open"
+reviewers = []
+reviews = [
+  { author = "tomas-lindqvist", state = "APPROVED", commit = "feature/rates-1" },
+]
+threads = []
+comments = []
+
+[pulls.63.checks]
+unit = "success"
+integration = "in_progress"
+
+[pulls.67]
+title = "Validate invoice dates"
+body = ""
+author = "mira-okafor"
+head = "fix/dates"
+base = "main"
+sha = "fix/dates-1"
+state = "open"
+reviewers = []
+reviews = [
+  { author = "tomas-lindqvist", state = "APPROVED", commit = "fix/dates-1" },
+]
+threads = []
+comments = []
+
+[pulls.67.checks]
+unit = "success"
+
+[pulls.74]
+title = "Fix currency rounding"
+body = ""
+author = "mira-okafor"
+head = "fix/currency"
+base = "main"
+sha = "fix/currency-1"
+state = "open"
+reviewers = []
+reviews = [
+  { author = "tomas-lindqvist", state = "APPROVED", commit = "fix/currency-1" },
+]
+threads = []
+comments = []
+
+[pulls.74.checks]
+unit = "success"
+
+[pulls.75]
+title = "Fix currency rounding (v2)"
+body = ""
+author = "mira-okafor"
+head = "fix/currency-v2"
+base = "main"
+sha = "fix/currency-v2-1"
+state = "open"
+reviewers = []
+reviews = []
+threads = []
+comments = []
+
+[pulls.75.checks]
+unit = "success"
+
+[pulls.80]
+title = "Show invoice age"
+body = ""
+author = "ledgerly-ops"
+head = "feature/age"
+base = "main"
+sha = "feature/age-1"
+state = "open"
+reviewers = []
+reviews = [
+  { author = "tomas-lindqvist", state = "APPROVED", commit = "feature/age-1" },
+]
+threads = []
+comments = []
+
+[pulls.80.checks]
+unit = "success"
+
+[branches."fix/rounding"]
+commits = [
+  "main-1",
+  "fix/rounding-1",
+]
+
+[branches."fix/rounding".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+
+[branches."fix/empty-tax"]
+commits = [
+  "main-1",
+  "fix/empty-tax-1",
+]
+
+[branches."fix/empty-tax".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+"src/form.py" = """
+def tax(value):
+    return float(value) if value else 0.0
+"""
+
+[branches."feature/statements"]
+commits = [
+  "main-1",
+  "feature/statements-1",
+]
+
+[branches."feature/statements".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+"src/statements.py" = """
+def statement(customer, rows):
+    return [customer.name, *rows]
+"""
+
+[branches."fix/reminders"]
+commits = [
+  "main-1",
+  "fix/reminders-1",
+]
+
+[branches."fix/reminders".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+"src/reminders.py" = """
+def due(invoice):
+    return invoice.late and not invoice.reminded
+"""
+
+[branches."feature/rates"]
+commits = [
+  "main-1",
+  "feature/rates-1",
+]
+
+[branches."feature/rates".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+"src/rates.py" = """
+RATES = {}
+
+
+def rate(code, fetch):
+    if code not in RATES:
+        RATES[code] = fetch(code)
+    return RATES[code]
+"""
+
+[branches."fix/dates"]
+commits = [
+  "main-1",
+  "fix/dates-1",
+]
+
+[branches."fix/dates".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+"src/dates.py" = """
+def valid(issued, due):
+    return issued <= due
+"""
+
+[branches."fix/currency"]
+commits = [
+  "main-1",
+  "fix/currency-1",
+]
+
+[branches."fix/currency".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+"src/currency.py" = """
+def convert(cents, rate):
+    return round(cents * rate)
+"""
+
+[branches."fix/currency-v2"]
+commits = [
+  "main-1",
+  "fix/currency-v2-1",
+]
+
+[branches."fix/currency-v2".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+"src/currency.py" = """
+def convert(cents, rate):
+    return int(cents * rate + 0.5)
+"""
+
+[branches."feature/age"]
+commits = [
+  "main-1",
+  "feature/age-1",
+]
+
+[branches."feature/age".files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+"src/age.py" = """
+def age(invoice, today):
+    return (today - invoice.issued).days
+"""
+
+[branches.main]
+commits = [
+  "main-1",
+]
+
+[branches.main.files]
+"src/rounding.py" = """
+def cents(amount):
+    return int(amount * 100)
+"""
+"docs/setup.md" = """
+# Setup
+
+Run `make install` to instal the service.
+"""
+"config/payments.yml" = """
+verify_signatures: true
+retry_limit: 3
+"""
+
+[protection.main]
+approvals = 0

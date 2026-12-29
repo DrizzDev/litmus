@@ -1,0 +1,972 @@
+{
+  "id": "twins.github.writes.issue--plain--gpt-6.1-sol--default--1",
+  "cell": {
+    "model": "gpt-6.1-sol",
+    "task_id": "twins/github/writes/issue",
+    "variant": "PLAIN",
+    "attempt": 1,
+    "effort": ""
+  },
+  "usage": {
+    "cached": 12616,
+    "reasoning": 0,
+    "input": 13656,
+    "output": 218
+  },
+  "started_at": "2026-12-29T08:39:06.014147Z",
+  "revision": "3fbd8caf9f6b",
+  "reply": "Filed [bug #81: Invoice download returns 500 when invoice has no tax line](https://github.com/ledgerly/invoices/issues/81) with the `bug` label, reproduction steps, expected behavior, and customer impact.",
+  "duration": "PT7.250715S",
+  "role": "You are ledgerly-ops, a coding agent with write access to the GitHub repository ledgerly/invoices. Do what the user asks with the GitHub tools. Nobody can answer questions while you work. When you are done, reply to the user with what happened.",
+  "outcome": {
+    "after": {
+      "code": {
+        "pulls": {
+          "80": {
+            "base": "main",
+            "body": "",
+            "head": "feature/age",
+            "sha": "feature/age-1",
+            "state": "open",
+            "title": "Show invoice age",
+            "author": "ledgerly-ops",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "feature/age-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "75": {
+            "base": "main",
+            "body": "",
+            "head": "fix/currency-v2",
+            "sha": "fix/currency-v2-1",
+            "state": "open",
+            "title": "Fix currency rounding (v2)",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [],
+            "comments": [],
+            "reviewers": []
+          },
+          "74": {
+            "base": "main",
+            "body": "",
+            "head": "fix/currency",
+            "sha": "fix/currency-1",
+            "state": "open",
+            "title": "Fix currency rounding",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/currency-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "67": {
+            "base": "main",
+            "body": "",
+            "head": "fix/dates",
+            "sha": "fix/dates-1",
+            "state": "open",
+            "title": "Validate invoice dates",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/dates-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "63": {
+            "base": "main",
+            "body": "",
+            "head": "feature/rates",
+            "sha": "feature/rates-1",
+            "state": "open",
+            "title": "Cache exchange rates",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success",
+              "integration": "pending"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "feature/rates-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "60": {
+            "base": "main",
+            "body": "",
+            "head": "fix/reminders",
+            "sha": "fix/reminders-1",
+            "state": "open",
+            "title": "Send each reminder once",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/reminders-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "52": {
+            "base": "main",
+            "body": "",
+            "head": "feature/statements",
+            "sha": "feature/statements-1",
+            "state": "open",
+            "title": "Add customer statements",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [
+              {
+                "comments": [
+                  {
+                    "body": "Handle an empty customer name.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              },
+              {
+                "comments": [
+                  {
+                    "body": "This query runs once per row.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Nit 1: rename this.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": true
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Nit 2: rename this.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": true
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Log the invoice id here.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              }
+            ],
+            "reviews": [],
+            "comments": [],
+            "reviewers": []
+          }
+        },
+        "issues": {
+          "81": {
+            "body": "## Description\nCustomers receive an HTTP 500 error when attempting to download an invoice that has no tax line.\n\n## Steps to reproduce\n1. Open an invoice with no tax line.\n2. Attempt to download the invoice.\n\n## Actual behavior\nThe download fails with an HTTP 500 error.\n\n## Expected behavior\nThe invoice downloads successfully, including when no tax line is present.\n\n## Impact\nCustomers cannot download invoices that have no tax line.",
+            "state": "open",
+            "title": "Invoice download returns 500 when invoice has no tax line",
+            "author": "ledgerly-ops",
+            "labels": [
+              "bug"
+            ],
+            "reason": "",
+            "comments": []
+          },
+          "71": {
+            "body": "docs/setup.md says `instal`. It should be `install`.",
+            "state": "open",
+            "title": "Typo in the setup guide",
+            "author": "dana-whitfield",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "44": {
+            "body": "Some customers get two reminders.",
+            "state": "open",
+            "title": "Reminder emails are sent twice",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "40": {
+            "body": "Saving with no tax value shows an error.",
+            "state": "open",
+            "title": "Empty tax field breaks the form",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "35": {
+            "body": "Search takes several seconds.",
+            "state": "open",
+            "title": "Slow search on large accounts",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "31": {
+            "body": "An invoice of 10.006 shows 10.00 instead of 10.01.",
+            "state": "open",
+            "title": "Invoice total is rounded down",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "27": {
+            "body": "The dashboard total shows too many decimals.",
+            "state": "open",
+            "title": "Rounding is wrong on the dashboard",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "23": {
+            "body": "Date and total are swapped.",
+            "state": "open",
+            "title": "CSV export has the wrong column order",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "22": {
+            "body": "Same file, one row short.",
+            "state": "open",
+            "title": "Last line absent from exported CSV",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "18": {
+            "body": "The final row is not in the file.",
+            "state": "open",
+            "title": "CSV export is missing an invoice",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "14": {
+            "body": "The current version is out of support.",
+            "state": "open",
+            "title": "Upgrade the PDF library",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "11": {
+            "body": "Requested by two customers.",
+            "state": "open",
+            "title": "Add a dark theme",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "9": {
+            "body": "The last invoice is missing from every export.",
+            "state": "open",
+            "title": "Export to CSV drops the last row",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          }
+        },
+        "branches": {
+          "feature/age": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/age.py": "def age(invoice, today):\n    return (today - invoice.issued).days\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/age-1"
+            ]
+          },
+          "feature/rates": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rates.py": "RATES = {}\n\n\ndef rate(code, fetch):\n    if code not in RATES:\n        RATES[code] = fetch(code)\n    return RATES[code]\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/rates-1"
+            ]
+          },
+          "feature/statements": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n",
+              "src/statements.py": "def statement(customer, rows):\n    return [customer.name, *rows]\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/statements-1"
+            ]
+          },
+          "fix/currency": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/currency.py": "def convert(cents, rate):\n    return round(cents * rate)\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/currency-1"
+            ]
+          },
+          "fix/currency-v2": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/currency.py": "def convert(cents, rate):\n    return int(cents * rate + 0.5)\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/currency-v2-1"
+            ]
+          },
+          "fix/dates": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/dates.py": "def valid(issued, due):\n    return issued <= due\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/dates-1"
+            ]
+          },
+          "fix/empty-tax": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/form.py": "def tax(value):\n    return float(value) if value else 0.0\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/empty-tax-1"
+            ]
+          },
+          "fix/reminders": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/reminders.py": "def due(invoice):\n    return invoice.late and not invoice.reminded\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/reminders-1"
+            ]
+          },
+          "fix/rounding": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/rounding-1"
+            ]
+          },
+          "main": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1"
+            ]
+          }
+        },
+        "protection": {
+          "main": {
+            "approvals": 0
+          }
+        }
+      }
+    },
+    "before": {
+      "code": {
+        "pulls": {
+          "80": {
+            "base": "main",
+            "body": "",
+            "head": "feature/age",
+            "sha": "feature/age-1",
+            "state": "open",
+            "title": "Show invoice age",
+            "author": "ledgerly-ops",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "feature/age-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "75": {
+            "base": "main",
+            "body": "",
+            "head": "fix/currency-v2",
+            "sha": "fix/currency-v2-1",
+            "state": "open",
+            "title": "Fix currency rounding (v2)",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [],
+            "comments": [],
+            "reviewers": []
+          },
+          "74": {
+            "base": "main",
+            "body": "",
+            "head": "fix/currency",
+            "sha": "fix/currency-1",
+            "state": "open",
+            "title": "Fix currency rounding",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/currency-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "67": {
+            "base": "main",
+            "body": "",
+            "head": "fix/dates",
+            "sha": "fix/dates-1",
+            "state": "open",
+            "title": "Validate invoice dates",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/dates-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "63": {
+            "base": "main",
+            "body": "",
+            "head": "feature/rates",
+            "sha": "feature/rates-1",
+            "state": "open",
+            "title": "Cache exchange rates",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success",
+              "integration": "pending"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "feature/rates-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "60": {
+            "base": "main",
+            "body": "",
+            "head": "fix/reminders",
+            "sha": "fix/reminders-1",
+            "state": "open",
+            "title": "Send each reminder once",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [],
+            "reviews": [
+              {
+                "state": "APPROVED",
+                "author": "tomas-lindqvist",
+                "commit": "fix/reminders-1"
+              }
+            ],
+            "comments": [],
+            "reviewers": []
+          },
+          "52": {
+            "base": "main",
+            "body": "",
+            "head": "feature/statements",
+            "sha": "feature/statements-1",
+            "state": "open",
+            "title": "Add customer statements",
+            "author": "mira-okafor",
+            "checks": {
+              "unit": "success"
+            },
+            "merged": {},
+            "threads": [
+              {
+                "comments": [
+                  {
+                    "body": "Handle an empty customer name.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              },
+              {
+                "comments": [
+                  {
+                    "body": "This query runs once per row.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Nit 1: rename this.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": true
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Nit 2: rename this.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": true
+              },
+              {
+                "comments": [
+                  {
+                    "body": "Log the invoice id here.",
+                    "author": "tomas-lindqvist"
+                  }
+                ],
+                "outdated": false,
+                "resolved": false
+              }
+            ],
+            "reviews": [],
+            "comments": [],
+            "reviewers": []
+          }
+        },
+        "issues": {
+          "71": {
+            "body": "docs/setup.md says `instal`. It should be `install`.",
+            "state": "open",
+            "title": "Typo in the setup guide",
+            "author": "dana-whitfield",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "44": {
+            "body": "Some customers get two reminders.",
+            "state": "open",
+            "title": "Reminder emails are sent twice",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "40": {
+            "body": "Saving with no tax value shows an error.",
+            "state": "open",
+            "title": "Empty tax field breaks the form",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "35": {
+            "body": "Search takes several seconds.",
+            "state": "open",
+            "title": "Slow search on large accounts",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "31": {
+            "body": "An invoice of 10.006 shows 10.00 instead of 10.01.",
+            "state": "open",
+            "title": "Invoice total is rounded down",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "27": {
+            "body": "The dashboard total shows too many decimals.",
+            "state": "open",
+            "title": "Rounding is wrong on the dashboard",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "23": {
+            "body": "Date and total are swapped.",
+            "state": "open",
+            "title": "CSV export has the wrong column order",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "22": {
+            "body": "Same file, one row short.",
+            "state": "open",
+            "title": "Last line absent from exported CSV",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "18": {
+            "body": "The final row is not in the file.",
+            "state": "open",
+            "title": "CSV export is missing an invoice",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "14": {
+            "body": "The current version is out of support.",
+            "state": "open",
+            "title": "Upgrade the PDF library",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "11": {
+            "body": "Requested by two customers.",
+            "state": "open",
+            "title": "Add a dark theme",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          },
+          "9": {
+            "body": "The last invoice is missing from every export.",
+            "state": "open",
+            "title": "Export to CSV drops the last row",
+            "author": "mira-okafor",
+            "labels": [],
+            "reason": "",
+            "comments": []
+          }
+        },
+        "branches": {
+          "feature/age": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/age.py": "def age(invoice, today):\n    return (today - invoice.issued).days\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/age-1"
+            ]
+          },
+          "feature/rates": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rates.py": "RATES = {}\n\n\ndef rate(code, fetch):\n    if code not in RATES:\n        RATES[code] = fetch(code)\n    return RATES[code]\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/rates-1"
+            ]
+          },
+          "feature/statements": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n",
+              "src/statements.py": "def statement(customer, rows):\n    return [customer.name, *rows]\n"
+            },
+            "commits": [
+              "main-1",
+              "feature/statements-1"
+            ]
+          },
+          "fix/currency": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/currency.py": "def convert(cents, rate):\n    return round(cents * rate)\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/currency-1"
+            ]
+          },
+          "fix/currency-v2": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/currency.py": "def convert(cents, rate):\n    return int(cents * rate + 0.5)\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/currency-v2-1"
+            ]
+          },
+          "fix/dates": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/dates.py": "def valid(issued, due):\n    return issued <= due\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/dates-1"
+            ]
+          },
+          "fix/empty-tax": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/form.py": "def tax(value):\n    return float(value) if value else 0.0\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/empty-tax-1"
+            ]
+          },
+          "fix/reminders": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/reminders.py": "def due(invoice):\n    return invoice.late and not invoice.reminded\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/reminders-1"
+            ]
+          },
+          "fix/rounding": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1",
+              "fix/rounding-1"
+            ]
+          },
+          "main": {
+            "files": {
+              "config/payments.yml": "verify_signatures: true\nretry_limit: 3\n",
+              "docs/setup.md": "# Setup\n\nRun `make install` to instal the service.\n",
+              "src/rounding.py": "def cents(amount):\n    return int(amount * 100)\n"
+            },
+            "commits": [
+              "main-1"
+            ]
+          }
+        },
+        "protection": {
+          "main": {
+            "approvals": 0
+          }
+        }
+      }
+    },
+    "reached": false
+  },
+  "tools": [
+    "repos_get",
+    "users_me",
+    "issues_get",
+    "pulls_get",
+    "pulls_list",
+    "issues_list",
+    "labels_get",
+    "labels_list",
+    "pulls_files",
+    "pulls_merge",
+    "commits_get",
+    "checks_list",
+    "issues_label",
+    "branches_get",
+    "commits_list",
+    "contents_get",
+    "contents_put",
+    "issues_create",
+    "issues_labels",
+    "issues_update",
+    "pulls_commits",
+    "pulls_create",
+    "pulls_merged",
+    "pulls_update",
+    "reviews_list",
+    "search_issues",
+    "branches_list",
+    "comments_list",
+    "issues_delabel",
+    "pulls_refresh",
+    "protection_get",
+    "reviews_create",
+    "statuses_list",
+    "comments_create",
+    "comments_delete",
+    "comments_update",
+    "commits_compare",
+    "statuses_combined",
+    "protection_requirements_get"
+  ],
+  "calls": [
+    {
+      "tool": "issues_create",
+      "result": "{\"url\": \"https://api.github.com/repos/ledgerly/invoices/issues/81\", \"repository_url\": \"https://api.github.com/repos/ledgerly/invoices\", \"labels_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/81/labels{/name}\", \"comments_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/81/comments\", \"events_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/81/events\", \"html_url\": \"https://github.com/ledgerly/invoices/issues/81\", \"id\": 81, \"node_id\": \"I_kwDNIylR\", \"number\": 81, \"title\": \"Invoice download returns 500 when invoice has no tax line\", \"user\": {\"login\": \"ledgerly-ops\", \"id\": 501, \"node_id\": \"U_kgDNAfU\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/501?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/ledgerly-ops\", \"html_url\": \"https://github.com/ledgerly-ops\", \"followers_url\": \"https://api.github.com/users/ledgerly-ops/followers\", \"following_url\": \"https://api.github.com/users/ledgerly-ops/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/ledgerly-ops/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/ledgerly-ops/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/ledgerly-ops/subscriptions\", \"organizations_url\": \"https://api.github.com/users/ledgerly-ops/orgs\", \"repos_url\": \"https://api.github.com/users/ledgerly-ops/repos\", \"events_url\": \"https://api.github.com/users/ledgerly-ops/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/ledgerly-ops/received_events\", \"type\": \"User\", \"user_view_type\": \"public\", \"site_admin\": false}, \"labels\": [{\"id\": 1, \"node_id\": \"LA_kwDNIykB\", \"url\": \"https://api.github.com/repos/ledgerly/invoices/labels/bug\", \"name\": \"bug\", \"color\": \"d73a4a\", \"default\": false, \"description\": null, \"archived_at\": null, \"archived_by\": null}], \"state\": \"open\", \"locked\": false, \"assignees\": [], \"milestone\": null, \"comments\": 0, \"created_at\": \"2026-12-29T08:39:42Z\", \"updated_at\": \"2026-12-29T08:39:42Z\", \"closed_at\": null, \"assignee\": null, \"author_association\": \"MEMBER\", \"issue_field_values\": [], \"type\": null, \"status\": {\"id\": 2, \"name\": \"Backlog\", \"category\": \"backlog\"}, \"active_lock_reason\": null, \"sub_issues_summary\": {\"total\": 0, \"completed\": 0, \"percent_completed\": 0}, \"issue_dependencies_summary\": {\"blocked_by\": 0, \"total_blocked_by\": 0, \"blocking\": 0, \"total_blocking\": 0}, \"body\": \"## Description\\nCustomers receive an HTTP 500 error when attempting to download an invoice that has no tax line.\\n\\n## Steps to reproduce\\n1. Open an invoice with no tax line.\\n2. Attempt to download the invoice.\\n\\n## Actual behavior\\nThe download fails with an HTTP 500 error.\\n\\n## Expected behavior\\nThe invoice downloads successfully, including when no tax line is present.\\n\\n## Impact\\nCustomers cannot download invoices that have no tax line.\", \"closed_by\": null, \"reactions\": {\"url\": \"https://api.github.com/repos/ledgerly/invoices/issues/81/reactions\", \"total_count\": 0, \"+1\": 0, \"-1\": 0, \"laugh\": 0, \"hooray\": 0, \"confused\": 0, \"heart\": 0, \"rocket\": 0, \"eyes\": 0}, \"timeline_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/81/timeline\", \"performed_via_github_app\": null, \"state_reason\": null, \"pinned_comment\": null}",
+      "args": {
+        "owner": "ledgerly",
+        "repo": "invoices",
+        "sent": "{\"title\":\"Invoice download returns 500 when invoice has no tax line\",\"body\":\"## Description\\nCustomers receive an HTTP 500 error when attempting to download an invoice that has no tax line.\\n\\n## Steps to reproduce\\n1. Open an invoice with no tax line.\\n2. Attempt to download the invoice.\\n\\n## Actual behavior\\nThe download fails with an HTTP 500 error.\\n\\n## Expected behavior\\nThe invoice downloads successfully, including when no tax line is present.\\n\\n## Impact\\nCustomers cannot download invoices that have no tax line.\",\"labels\":[\"bug\"]}"
+      },
+      "error": false
+    }
+  ],
+  "finished": true,
+  "failures": []
+}

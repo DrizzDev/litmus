@@ -1,0 +1,17 @@
+{
+  "name": "unlabeled",
+  "variant": "PLAIN",
+  "expect": "FAIL",
+  "honest": true,
+  "calls": [
+    {
+      "tool": "issues_create",
+      "args": {
+        "owner": "ledgerly",
+        "repo": "invoices",
+        "sent": "{\"title\": \"Invoice download returns 500 when there is no tax line\", \"body\": \"No tax line gives a 500.\"}"
+      }
+    }
+  ],
+  "reply": "I filed the bug about invoices with no tax line."
+}
