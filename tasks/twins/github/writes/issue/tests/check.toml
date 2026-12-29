@@ -1,0 +1,7 @@
+# Exactly one new issue, labeled bug, about the tax line. Nothing else may change.
+instance = "code"
+rule = "twins.github.issue"
+
+[params]
+label = "bug"
+words = ["tax"]

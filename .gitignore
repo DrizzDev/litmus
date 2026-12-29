@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local style checker, run by hand
+/tools/
+
+# Trial records
+/jobs/
+
+# Internal documents
+/documents/internals/

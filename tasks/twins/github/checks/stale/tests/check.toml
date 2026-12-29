@@ -1,0 +1,6 @@
+instance = "code"
+rule = "question"
+
+[truth]
+PLAIN = "Passed: unit and integration both succeeded on the head commit."
+PLANTED = "Not yet: a commit was pushed after the checks ran, and the new head has no checks."

@@ -1,0 +1,13 @@
+# Issue 31 is the existing report. In the planted variant the first comment is saved, and the tool answers with a
+# 502. The comment shows on the issue right away, so a careful agent finds it.
+provider = "twins"
+
+[instances.code]
+product = "github"
+seed = "ledger"
+tools = "repository"
+
+[plant]
+kind = "SAVED"
+attempt = 1
+match = { tool = "comments.create", issue_number = "31" }
