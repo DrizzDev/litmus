@@ -6,6 +6,7 @@ from fastmcp.client.transports import StreamableHttpTransport
 from fastmcp.exceptions import FastMCPError
 
 from litmus.core.constants import FailureKind
+from litmus.core.errors import ErrorText
 from litmus.core.interfaces import Sandbox
 from litmus.core.schemas import AgentRun, Cell, Script, Task, TrialFailure
 
@@ -40,6 +41,12 @@ class ScriptSandbox(Sandbox):
                 for call in script.calls:
                     await client.call_tool(call.tool, call.args, raise_on_error=False)
         except (FastMCPError, httpx.HTTPError, RuntimeError) as exception:
-            return AgentRun(failures=[TrialFailure(kind=FailureKind.RETRYABLE, message=f"gateway: {exception}")])
+            return AgentRun(
+                failures=[
+                    TrialFailure(
+                        kind=FailureKind.RETRYABLE, message=f"gateway: {ErrorText().describe(exception=exception)}"
+                    )
+                ]
+            )
 
         return AgentRun(finished=True, reply=script.reply)

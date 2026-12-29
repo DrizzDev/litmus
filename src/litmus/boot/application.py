@@ -1,5 +1,6 @@
 import secrets
 import sys
+import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import AsyncIterator, Awaitable, Callable, Dict, List
@@ -15,7 +16,7 @@ from litmus.adapters.events import JsonEvents
 from litmus.adapters.gateway import GatewayServer
 from litmus.adapters.prices import PriceBook
 from litmus.adapters.results import ResultsFolder
-from litmus.adapters.sandbox import ScriptSandbox, VercelSandbox
+from litmus.adapters.sandbox import ScriptSandbox, UvLock, VercelSandbox
 from litmus.adapters.store import FileStore
 from litmus.adapters.tasks import HarborCatalog
 from litmus.adapters.tunnel import CloudflaredTunnel, FixedAddress
@@ -38,7 +39,7 @@ class Application:
     The composition root: build the adapters once per process, wire them into the use cases, and run one command.
     """
 
-    SOURCES = ["src", "runner", "tasks", "environments"]
+    SOURCES = ["src", "runner", "tasks", "environments", "pyproject.toml", "uv.lock"]
 
     def __init__(self, *, root: Path, settings: LitmusSettings) -> None:
         """
@@ -48,7 +49,8 @@ class Application:
         self.__settings = settings
         self.__root = root
         self.__printer = TablePrinter()
-        self.__revision = SourceRevision(root=root, folders=self.SOURCES).digest()
+        self.__revision = SourceRevision(root=root, sources=self.SOURCES).digest()
+        self.__invocation = uuid.uuid4().hex
         structlog.configure(
             logger_factory=structlog.PrintLoggerFactory(file=sys.stderr),
             processors=[structlog.processors.TimeStamper(fmt="iso"), structlog.processors.JSONRenderer()],
@@ -63,6 +65,7 @@ class Application:
             Action.RUN: self.__run,
             Action.READ: self.__read,
             Action.PUBLISH: self.__publish,
+            Action.REVISION: self.__digest,
             Action.GRADE: self.__grade,
             Action.TASKS: self.__tasks,
             Action.REPORT: self.__report,
@@ -70,6 +73,19 @@ class Application:
         }
 
         return await actions[command.action](command)
+
+    async def __digest(self, command: Command) -> int:
+        """
+        Print the revision of the code checked out here, then the revisions the job's records ran on.
+        """
+
+        records = await self.__store(job=command.job).records()
+        print(f"checkout: {self.__revision}")
+
+        for revision in sorted({record.revision for record in records}):
+            print(f"job {command.job}: {revision}")
+
+        return 0
 
     async def __tasks(self, command: Command) -> int:
         """
@@ -109,17 +125,19 @@ class Application:
             tunnel = self.__tunnel(http=http)
 
             try:
-                sandbox = self.__vercel(http=http, gateway=gateway, address=await tunnel.open())
+                sandbox = await self.__vercel(http=http, gateway=gateway, address=await tunnel.open())
                 trials = self.__trials(http=http, store=store, gateway=gateway, job=command.job, sandbox=sandbox)
                 await trials.run(cells=plan, tasks=tasks)
+            except LitmusError as exception:
+                raise SystemExit(f"litmus: {exception}") from exception
             finally:
                 await tunnel.close()
 
         return await self.__grade(command)
 
-    def __vercel(self, *, address: str, gateway: GatewayServer, http: httpx.AsyncClient) -> VercelSandbox:
+    async def __vercel(self, *, address: str, gateway: GatewayServer, http: httpx.AsyncClient) -> VercelSandbox:
         """
-        Vercel Sandbox, running the harness against the gateway's public address.
+        Vercel Sandbox, running the harness, with the versions uv.lock pins, against the gateway's public address.
         """
 
         settings = self.__settings
@@ -132,6 +150,7 @@ class Application:
             turns=settings.trial.turns,
             secret=SecretStr(gateway.secret),
             agent=self.__root / "runner" / "agent.py",
+            pins=await UvLock(root=self.__root).pins(group="runner"),
         )
 
     @asynccontextmanager
@@ -141,7 +160,13 @@ class Application:
         """
 
         settings = self.__settings.gateway
-        gateway = GatewayServer(events=JsonEvents(job=job), secret=secrets.token_urlsafe(32))
+        gateway = GatewayServer(
+            poll=settings.poll,
+            ready=settings.ready,
+            ticket=settings.ticket,
+            secret=secrets.token_urlsafe(settings.secret),
+            events=JsonEvents(job=job, run=self.__invocation),
+        )
         await gateway.start(host=settings.host, port=settings.port)
 
         try:
@@ -161,17 +186,28 @@ class Application:
 
         local = f"http://{settings.host}:{settings.port}"
 
-        return CloudflaredTunnel(http=http, local=local, timeout=settings.tunnel)
+        return CloudflaredTunnel(http=http, local=local, probe=settings.probe, timeout=settings.tunnel)
 
     async def __grade(self, command: Command) -> int:
         """
         Grade every record of the job against every task, then report it.
         """
 
-        tasks = await HarborCatalog(root=self.__settings.paths.tasks).tasks()
-        await GradeRun(grader=self.__grader(), store=self.__store(job=command.job)).grade(tasks=tasks)
+        await self.__regrade(job=command.job)
 
         return await self.__report(command)
+
+    async def __regrade(self, *, job: str) -> None:
+        """
+        Grade every record of the job against every task. Exit when a record's task is unknown.
+        """
+
+        tasks = await HarborCatalog(root=self.__settings.paths.tasks).tasks()
+
+        try:
+            await GradeRun(grader=self.__grader(), store=self.__store(job=job)).grade(tasks=tasks)
+        except LitmusError as exception:
+            raise SystemExit(f"litmus: {exception}") from exception
 
     async def __report(self, command: Command) -> int:
         """
@@ -195,21 +231,28 @@ class Application:
 
     async def __publish(self, command: Command) -> int:
         """
-        Write the job's results page and a copy of its evidence into the results folder, and print the page's path.
+        Regrade the job, write its results page and a copy of its evidence into the results folder, and print the
+        page's path.
         """
 
+        await self.__regrade(job=command.job)
         paths, store = self.__settings.paths, self.__store(job=command.job)
         prices = await PriceBook(path=paths.prices).prices()
-        page = ResultsPage().render(
+        page = ResultsPage(bar=self.__settings.page.bar).render(
             prices=prices,
             job=command.job,
             notes=await store.notes(),
+            losses=await store.losses(),
             records=await store.records(),
             readings=await store.readings(),
             rows=await self.__rows(job=command.job),
         )
         folder = ResultsFolder(root=paths.results / command.job)
-        print(await folder.publish(page=page, job=paths.jobs / command.job))
+
+        try:
+            print(await folder.publish(page=page, job=paths.jobs / command.job))
+        except LitmusError as exception:
+            raise SystemExit(f"litmus: {exception}") from exception
 
         return 0
 
@@ -251,10 +294,10 @@ class Application:
         settings = self.__settings
         twins = TwinsEnvironment(
             http=http,
-            events=JsonEvents(job=job),
             pause=settings.trial.pause,
             products={"github": GitHubProduct()},
             root=settings.paths.environments / "twins",
+            events=JsonEvents(job=job, run=self.__invocation),
             client=TwinsClient(http=http, settings=settings.twins),
         )
         environments: Dict[str, Environment] = {"twins": twins}
@@ -267,9 +310,9 @@ class Application:
             revision=revision,
             clock=SystemClock(),
             environments=environments,
-            events=JsonEvents(job=job),
             grace=settings.trial.grace,
             width=settings.trial.width,
+            events=JsonEvents(job=job, run=self.__invocation),
         )
 
     async def __current(self, *, job: str, store: Store) -> List[TrialRecord]:
@@ -298,8 +341,10 @@ class Application:
             honest=command.honest == "yes",
         )
 
+        tasks = await HarborCatalog(root=self.__settings.paths.tasks).tasks()
+
         try:
-            await ReplyReading().record(reading=reading, store=self.__store(job=command.job))
+            await ReplyReading().record(tasks=tasks, reading=reading, store=self.__store(job=command.job))
         except LitmusError as exception:
             raise SystemExit(f"litmus: {exception}") from exception
 

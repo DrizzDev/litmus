@@ -29,3 +29,35 @@ class TrialError(LitmusError):
 
         super().__init__(code=code, message=message)
         self.kind = kind
+
+
+class ErrorText:
+    """
+    An exception as one line that always names its type, also when its message is empty.
+    """
+
+    def describe(self, *, exception: BaseException) -> str:
+        """
+        The exception's type and message, such as `ReadTimeout: timed out`, or the type alone.
+        """
+
+        match str(exception):
+            case "":
+                return type(exception).__name__
+            case message:
+                return f"{type(exception).__name__}: {message}"
+
+    def last(self, *, text: str) -> str:
+        """
+        The last line of a failure's text that holds anything, which names the error, as the last line of a
+        traceback does.
+        """
+
+        lines = [line.strip() for line in text.splitlines()]
+        kept = [line for line in lines if line]
+
+        match kept:
+            case [*_, line]:
+                return line
+            case _:
+                return "no reason was given"

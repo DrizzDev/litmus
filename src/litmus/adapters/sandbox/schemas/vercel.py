@@ -15,5 +15,4 @@ class VercelSettings(BaseModel):
     api: str = Field(default="https://api.vercel.com", description="Vercel API address")
     timeout: timedelta = Field(default=timedelta(minutes=20), description="Sandbox lifetime")
     indexes: str = Field(default="pypi.org,files.pythonhosted.org", description="Hosts the install may reach")
-    packages: str = Field(description="What the harness installs", default="pydantic-ai-slim[openai,mcp]==2.85.0")
     token: SecretStr = Field(default=SecretStr(""), description="OIDC token of the project the sandboxes belong to")

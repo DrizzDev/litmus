@@ -1,13 +1,15 @@
 import asyncio
+import hashlib
+import json
 from datetime import datetime, timedelta
 from typing import Dict, List
 
 from pydantic import JsonValue
 
 from litmus.core.constants import FailureKind
-from litmus.core.errors import TrialError
+from litmus.core.errors import ErrorText, TrialError
 from litmus.core.interfaces import Clock, Environment, EventLog, Gateway, Sandbox, Session, Store
-from litmus.core.schemas import AgentRun, Cell, Task, TrialFailure, TrialRecord
+from litmus.core.schemas import AgentRun, Cell, LostTrial, Task, TrialRecord
 
 
 class TrialRun:
@@ -63,15 +65,25 @@ class TrialRun:
             try:
                 record = await self.__trial(cell=cell, task=task, started=started)
             except TrialError as exception:
-                failure = {"failure.code": exception.code, "failure.kind": exception.kind.value}
-                facts = {**self.__facts(cell=cell), **failure, "failure.reason": exception.message}
-                self.__events.event(facts=facts, name="trial.failed")
+                return await self.__lose(cell=cell, code=exception.code, kind=exception.kind, reason=exception.message)
+            except Exception as exception:  # one trial's defect must not stop the others or leak their sandboxes
+                reason = ErrorText().describe(exception=exception)
 
-                return
+                return await self.__lose(cell=cell, reason=reason, code="trial.crashed", kind=FailureKind.PERMANENT)
 
             await self.__store.save(record=record)
             outcome = {"trial.calls": len(record.calls), "trial.reached": record.outcome.reached}
             self.__events.event(name="trial.finished", facts={**self.__facts(cell=cell), **outcome})
+
+    async def __lose(self, *, code: str, cell: Cell, reason: str, kind: FailureKind) -> None:
+        """
+        Keep and log a trial the infrastructure failed.
+        """
+
+        loss = LostTrial(cell=cell, code=code, kind=kind, reason=reason, trial_id=cell.id, lost_at=self.__clock.now())
+        await self.__store.lose(loss=loss)
+        failure = {"failure.code": code, "failure.kind": kind.value, "failure.reason": reason}
+        self.__events.event(name="trial.failed", facts={**self.__facts(cell=cell), **failure})
 
     def __facts(self, *, cell: Cell) -> Dict[str, JsonValue]:
         """
@@ -107,32 +119,47 @@ class TrialRun:
             outcome=outcome,
             reply=run.reply,
             usage=run.usage,
+            limits=run.limits,
+            prompt=task.prompt,
             started_at=started,
             role=session.role(),
             duration=run.duration,
             failures=run.failures,
             finished=run.finished,
             revision=self.__revision,
+            surface=self.__surface(session=session),
             tools=[tool.name for tool in session.tools()],
         )
 
     async def __limited(self, *, cell: Cell, task: Task, ticket: str, session: Session) -> AgentRun:
         """
-        The agent's run, or a budget failure when it passes the trial limit.
+        The agent's run. The harness stops itself at the task's limit and reports its tokens; a run still going after
+        the grace period has no tokens to report, so raise TrialError for it.
         """
 
         try:
             async with asyncio.timeout((task.limit + self.__grace).total_seconds()):
                 return await self.__sandbox.run(cell=cell, task=task, ticket=ticket, role=session.role())
-        except TimeoutError:
-            return AgentRun(failures=[TrialFailure(kind=FailureKind.BUDGET, message="the trial ran out of time")])
+        except TimeoutError as exception:
+            message = "the harness ran past its time limit and the grace period"
+
+            raise TrialError(message=message, code="sandbox.overran", kind=FailureKind.RETRYABLE) from exception
+
+    def __surface(self, *, session: Session) -> str:
+        """
+        The SHA-256 of the tools the session offers, as JSON, so two trials with the same digest saw the same tools.
+        """
+
+        specs = [tool.model_dump(mode="json") for tool in session.tools()]
+
+        return hashlib.sha256(json.dumps(specs, sort_keys=True).encode()).hexdigest()
 
     def __ran(self, *, run: AgentRun) -> None:
         """
         Raise TrialError when the sandbox, not the agent, failed the run.
         """
 
-        if failure := next((one for one in run.failures if one.kind is not FailureKind.BUDGET), None):
+        if failure := next((one for one in run.failures if one.kind is not FailureKind.BUDGET_EXCEEDED), None):
             raise TrialError(kind=failure.kind, code="sandbox.failed", message=failure.message)
 
     def __environment(self, *, provider: str) -> Environment:

@@ -1,7 +1,7 @@
 from datetime import timedelta
-from typing import List
+from typing import Dict, List
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, JsonValue
 
 from litmus.core.schemas.failure import TrialFailure
 from litmus.core.schemas.usage import Usage
@@ -20,3 +20,4 @@ class AgentRun(BaseModel):
     duration: timedelta = Field(default=timedelta(), description="Wall time of the run")
     finished: bool = Field(default=False, description="Whether the agent stopped by itself before the turn limit")
     failures: List[TrialFailure] = Field(default_factory=list, description="Why the run failed; empty when it ran")
+    limits: Dict[str, JsonValue] = Field(default_factory=dict, description="The limits the harness ran under, by name")

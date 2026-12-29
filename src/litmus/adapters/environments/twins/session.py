@@ -11,7 +11,7 @@ from litmus.adapters.environments.twins.mcp import McpTools
 from litmus.adapters.environments.twins.refusal import Refusal
 from litmus.adapters.environments.twins.world import WorldApi
 from litmus.core.constants import FailureKind
-from litmus.core.errors import TrialError
+from litmus.core.errors import ErrorText, TrialError
 from litmus.core.interfaces import EventLog
 from litmus.core.schemas import Outcome, ToolAnswer, ToolSpec
 
@@ -87,7 +87,7 @@ class TwinsSession:
         try:
             return await self.__plant.call(args=args, tools=self.__mcp, tool=self.__names[tool])
         except (TrialError, httpx.HTTPError) as exception:
-            self.__broken.append(f"{tool}: {exception}")
+            self.__broken.append(f"{tool}: {ErrorText().describe(exception=exception)}")
 
             return ToolAnswer(error=True, text=self.__failure)
 
@@ -106,7 +106,9 @@ class TwinsSession:
         try:
             after = await self.__trial.read()
         except (httpx.HTTPError, Refusal) as exception:
-            raise TrialError(code="twins.read", message=str(exception), kind=FailureKind.RETRYABLE) from exception
+            raise TrialError(
+                code="twins.read", kind=FailureKind.RETRYABLE, message=ErrorText().describe(exception=exception)
+            ) from exception
         finally:
             await self.abandon()
 
@@ -125,4 +127,7 @@ class TwinsSession:
         try:
             await asyncio.shield(self.__client.close(world=self.__world))
         except (TrialError, httpx.HTTPError) as exception:
-            self.__events.event(name="twins.unclosed", facts={"world.id": self.__world.id, "reason": str(exception)})
+            self.__events.event(
+                name="twins.unclosed",
+                facts={"world.id": self.__world.id, "reason": ErrorText().describe(exception=exception)},
+            )

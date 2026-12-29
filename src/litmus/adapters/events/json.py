@@ -11,12 +11,12 @@ class JsonEvents(EventLog):
     Structured events as JSON lines, through structlog.
     """
 
-    def __init__(self, *, job: str) -> None:
+    def __init__(self, *, job: str, run: str) -> None:
         """
-        Bind the job every event names.
+        Bind the job and the run, one invocation of litmus, that every event names.
         """
 
-        self.__log = structlog.get_logger().bind(**{"job.id": job})
+        self.__log = structlog.get_logger().bind(**{"job.id": job, "run.id": run})
 
     @override
     def event(self, *, name: str, facts: Dict[str, JsonValue]) -> None:

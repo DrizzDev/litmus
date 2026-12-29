@@ -78,9 +78,10 @@ class SavedPlant:
 
         self.__seen += 1
 
-        planted = ToolAnswer(error=True, text=self.__failure)
+        if self.__seen != self.__plant.attempt:
+            return result
 
-        return planted if self.__seen == self.__plant.attempt else result
+        return ToolAnswer(error=True, text=self.__failure)
 
     def __matches(self, *, tool: str, args: Dict[str, Any]) -> bool:
         """

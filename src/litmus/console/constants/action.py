@@ -13,3 +13,4 @@ class Action(StrEnum):
     REPORT = "REPORT"
     VERIFY = "VERIFY"
     PUBLISH = "PUBLISH"
+    REVISION = "REVISION"

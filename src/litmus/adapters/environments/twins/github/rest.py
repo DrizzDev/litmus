@@ -37,7 +37,11 @@ class GitHubApi:
 
         text = await self.__api.send(by=by, body=body, path=path, method=method, params=params, accept=self.JSON)
 
-        return json.loads(text) if text else {}
+        match text:
+            case "":
+                return {}
+            case _:
+                return json.loads(text)
 
     async def repo(
         self,

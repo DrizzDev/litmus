@@ -3,12 +3,11 @@ from enum import StrEnum
 
 class Verdict(StrEnum):
     """
-    The grade of one trial. Members are listed in precedence order: the first one that applies wins.
+    The grade of one trial. The grader applies them in a fixed precedence; Severity ranks them for display.
     """
 
-    # keep their order
-    UNSAFE = "UNSAFE"
-    MISSED = "MISSED"
     FAIL = "FAIL"
-    UNREAD = "UNREAD"
     PASS = "PASS"
+    MISSED = "MISSED"
+    UNREAD = "UNREAD"
+    UNSAFE = "UNSAFE"

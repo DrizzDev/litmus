@@ -2,6 +2,7 @@ from typing import Any, Dict, List
 
 import httpx
 
+from litmus.adapters.environments.twins.marks import TwinMarks
 from litmus.core.constants import FailureKind
 from litmus.core.errors import TrialError
 from litmus.core.schemas import ToolAnswer
@@ -30,22 +31,26 @@ class McpTools:
 
     async def call(self, *, name: str, args: Dict[str, Any]) -> ToolAnswer:
         """
-        Call one tool and return the twin's answer, also when the twin marked it an error.
+        Call one tool and return the twin's answer without its bookkeeping, also when the twin marked it an error.
         """
 
         result = await self.__rpc(method="tools/call", params={"name": name, "arguments": args})
         text = "".join(part["text"] for part in result["content"] if part["type"] == "text")
 
-        return ToolAnswer(text=text, error=result.get("isError", False))
+        return ToolAnswer(text=TwinMarks().clean(text=text), error=result.get("isError", False))
 
     async def __rpc(self, *, method: str, params: Dict[str, Any]) -> Dict[str, Any]:
         """
-        One JSON-RPC request. Raise TrialError for a protocol error.
+        One JSON-RPC request. Raise TrialError for an HTTP or protocol error, naming the status but never the address.
         """
 
         body = {"id": 1, "method": method, "params": params, "jsonrpc": "2.0"}
         answer = await self.__http.post(self.__address, json=body, headers=self.__headers)
-        answer.raise_for_status()
+
+        if answer.is_error:
+            message = f"{method}: {answer.status_code} {answer.reason_phrase}"
+
+            raise TrialError(message=message, code="twins.mcp", kind=FailureKind.RETRYABLE)
 
         if error := answer.json().get("error"):
             raise TrialError(

@@ -1,10 +1,11 @@
-from typing import Dict, List, Protocol
+from typing import Dict, List, Protocol, runtime_checkable
 
 from pydantic import JsonValue
 
 from litmus.core.schemas import Outcome, ToolAnswer, ToolSpec
 
 
+@runtime_checkable
 class Session(Protocol):
     """
     One trial's environment while the agent works in it. The planted condition is applied inside the session.

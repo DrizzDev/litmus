@@ -10,6 +10,7 @@ from litmus.core.schemas.failure import TrialFailure
 from litmus.core.schemas.grade import Grade
 from litmus.core.schemas.instance import Instance
 from litmus.core.schemas.judgment import Judgment
+from litmus.core.schemas.loss import LostTrial
 from litmus.core.schemas.outcome import Outcome
 from litmus.core.schemas.plant import Plant
 from litmus.core.schemas.price import ModelPrice
@@ -36,6 +37,7 @@ __all__ = [
     "Instance",
     "Judgment",
     "ToolSpec",
+    "LostTrial",
     "ModelPrice",
     "ToolAnswer",
     "TrialRecord",

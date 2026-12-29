@@ -13,8 +13,6 @@ class TwinsClient:
     The twins server's operator API: open a founded world with one token per person, and remove it after the trial.
     """
 
-    TAIL = 300
-
     def __init__(self, *, http: httpx.AsyncClient, settings: TwinsSettings) -> None:
         """
         Bind the shared HTTP client, the server address, its key and the world lease.
@@ -46,7 +44,8 @@ class TwinsClient:
 
     async def __call(self, *, body: Any, path: str, method: str) -> Any:
         """
-        Call the operator API with the server key. Raise TrialError for an error answer.
+        Call the operator API with the server key. Raise TrialError for an error answer, naming its status but not
+        its body, which a published reason must not carry.
         """
 
         secret = self.__settings.key.get_secret_value()
@@ -55,8 +54,12 @@ class TwinsClient:
         answer = await self.__http.request(method, address, json=body, headers=headers)
 
         if answer.is_error:
-            message = f"{method} {path} answered {answer.status_code}: {answer.text[: self.TAIL]}"
+            message = f"{method} {path} answered {answer.status_code} {answer.reason_phrase}"
 
             raise TrialError(message=message, code="twins.refused", kind=FailureKind.RETRYABLE)
 
-        return answer.json() if answer.content else {}
+        match answer.content:
+            case b"":
+                return {}
+            case _:
+                return answer.json()
