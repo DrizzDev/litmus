@@ -10,6 +10,7 @@ from pydantic import SecretStr, ValidationError
 
 from litmus.adapters.sandbox.schemas import ModelSettings, VercelSettings
 from litmus.core.constants import FailureKind
+from litmus.core.errors import ErrorText
 from litmus.core.interfaces import Sandbox
 from litmus.core.schemas import AgentRun, Cell, Task, TrialFailure
 
@@ -20,21 +21,21 @@ class VercelSandbox(Sandbox):
     and the gateway secret on the way out, and allow only the model, the gateway and the package index.
     """
 
-    TAIL = 1500
-
     def __init__(
         self,
         *,
         turns: int,
         agent: Path,
         gateway: str,
+        pins: List[str],
         secret: SecretStr,
         model: ModelSettings,
         vercel: VercelSettings,
         http: httpx.AsyncClient,
     ) -> None:
         """
-        Bind the HTTP client, the model and sandbox settings, the harness, the turn limit and the gateway.
+        Bind the HTTP client, the model and sandbox settings, the harness and its pinned packages, the turn limit
+        and the gateway.
         """
 
         claims = self.__claims(token=vercel.token.get_secret_value())
@@ -42,6 +43,7 @@ class VercelSandbox(Sandbox):
         self.__team = claims["owner_id"]
         self.__model = model
         self.__agent = agent
+        self.__pins = pins
         self.__turns = turns
         self.__vercel = vercel
         self.__secret = secret
@@ -54,7 +56,38 @@ class VercelSandbox(Sandbox):
         The agent's run, or a failure when the sandbox could not run it. The sandbox is stopped either way.
         """
 
-        job = {
+        job = self.__job(cell=cell, role=role, task=task, ticket=ticket)
+
+        try:
+            output = await self.__sandboxed(job=job)
+        except httpx.HTTPStatusError as exception:
+            return self.__failed(
+                kind=self.__kind(status=exception.response.status_code), message=self.__refused(exception=exception)
+            )
+        except httpx.HTTPError as exception:
+            return self.__failed(
+                kind=FailureKind.RETRYABLE, message=f"vercel: {ErrorText().describe(exception=exception)}"
+            )
+
+        if output["code"]:
+            return self.__failed(kind=FailureKind.RETRYABLE, message=ErrorText().last(text=output["stderr"]))
+
+        limits = {name: job[name] for name in ["turns", "tries", "timeout", "deadline"]}
+
+        try:
+            return AgentRun.model_validate_json(output["stdout"]).model_copy(update={"limits": limits})
+        except ValidationError as exception:
+            tail = ErrorText().last(text=output["stderr"])
+            message = f"the harness printed no run: {exception.errors()[0]['msg']}; {tail}"
+
+            return self.__failed(message=message, kind=FailureKind.RETRYABLE)
+
+    def __job(self, *, role: str, cell: Cell, task: Task, ticket: str) -> Dict[str, Any]:
+        """
+        What the harness gets: the role, the request, the model and its limits, and the gateway with the ticket.
+        """
+
+        return {
             "role": role,
             "model": cell.model,
             "tries": self.__model.tries,
@@ -67,25 +100,6 @@ class VercelSandbox(Sandbox):
             "deadline": task.limit.total_seconds(),
             "endpoint": self.__model.url,
         }
-
-        try:
-            output = await self.__sandboxed(job=job)
-        except httpx.HTTPStatusError as exception:
-            return self.__failed(
-                kind=self.__kind(status=exception.response.status_code), message=f"vercel: {exception}"
-            )
-        except httpx.HTTPError as exception:
-            return self.__failed(kind=FailureKind.RETRYABLE, message=f"vercel: {exception}")
-
-        if output["code"]:
-            return self.__failed(kind=FailureKind.RETRYABLE, message=output["stderr"][-self.TAIL :])
-
-        try:
-            return AgentRun.model_validate_json(output["stdout"])
-        except ValidationError as exception:
-            message = f"the harness printed no run: {exception.errors()[0]['msg']}; {output['stderr'][-self.TAIL :]}"
-
-            return self.__failed(message=message, kind=FailureKind.RETRYABLE)
 
     def __failed(self, *, message: str, kind: FailureKind) -> AgentRun:
         """
@@ -114,7 +128,7 @@ class VercelSandbox(Sandbox):
         """
 
         session, agent = await self.__create(), await asyncio.to_thread(self.__agent.read_text)
-        install = ["-m", "pip", "install", "--quiet", "--disable-pip-version-check", *self.__vercel.packages.split()]
+        install = ["-m", "pip", "install", "--quiet", "--no-deps", "--disable-pip-version-check", *self.__pins]
 
         try:
             if (done := await self.__command(args=install, session=session))["code"]:
@@ -169,7 +183,7 @@ class VercelSandbox(Sandbox):
 
         try:
             async with self.__http.stream(
-                "POST", address, json=body, params=self.__query(), headers=self.__auth()
+                "POST", address, json=body, params=self.__query(), headers=self.__auth(), timeout=self.__lifetime()
             ) as sent:
                 sent.raise_for_status()
 
@@ -193,14 +207,16 @@ class VercelSandbox(Sandbox):
         address = f"{self.__vercel.api}{path}/logs"
         output.update(stderr="", stdout="")
 
-        async with self.__http.stream("GET", address, params=self.__query(), headers=self.__auth()) as sent:
+        query, auth = self.__query(), self.__auth()
+
+        async with self.__http.stream("GET", address, params=query, headers=auth, timeout=self.__lifetime()) as sent:
             sent.raise_for_status()
 
             async for line in sent.aiter_lines():
                 self.__take(output=output, item=json.loads(line))
 
         done = await self.__http.get(
-            f"{self.__vercel.api}{path}", params={**self.__query(), "wait": "true"}, headers=self.__auth()
+            f"{self.__vercel.api}{path}", headers=auth, timeout=self.__lifetime(), params={**query, "wait": "true"}
         )
         self.__take(output=output, item=done.raise_for_status().json())
 
@@ -231,6 +247,23 @@ class VercelSandbox(Sandbox):
         answer.raise_for_status()
 
         return answer.json()
+
+    def __lifetime(self) -> httpx.Timeout:
+        """
+        How long a command's stream or wait may stay quiet: the sandbox's whole lifetime, since no command outlives
+        its sandbox.
+        """
+
+        return httpx.Timeout(self.__vercel.timeout.total_seconds())
+
+    def __refused(self, *, exception: httpx.HTTPStatusError) -> str:
+        """
+        A refused call as one line: its status and the API path, without the query that names the team.
+        """
+
+        answer, request = exception.response, exception.request
+
+        return f"vercel: {answer.status_code} {answer.reason_phrase} from {request.method} {request.url.path}"
 
     def __query(self) -> Dict[str, str]:
         """

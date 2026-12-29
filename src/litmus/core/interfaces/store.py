@@ -1,6 +1,6 @@
 from typing import List, Protocol
 
-from litmus.core.schemas import Grade, Reading, TrialRecord
+from litmus.core.schemas import Grade, LostTrial, Reading, TrialRecord
 
 
 class Store(Protocol):
@@ -35,6 +35,18 @@ class Store(Protocol):
     async def read(self, *, reading: Reading) -> None:
         """
         Keep one reading of a reply, in place of the same reader's earlier one.
+        """
+        ...
+
+    async def lose(self, *, loss: LostTrial) -> None:
+        """
+        Keep one trial the infrastructure failed.
+        """
+        ...
+
+    async def losses(self) -> List[LostTrial]:
+        """
+        Every trial the infrastructure failed, in the order they were lost.
         """
         ...
 

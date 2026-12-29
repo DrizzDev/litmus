@@ -1,6 +1,6 @@
 import asyncio
 import base64
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Union
 
 from litmus.adapters.environments.twins.github.names import CommitNames
 from litmus.adapters.environments.twins.github.rest import GitHubApi
@@ -8,7 +8,8 @@ from litmus.adapters.environments.twins.github.rest import GitHubApi
 
 class SeedBuilder:
     """
-    Build a seed's code, labels, branches, pull requests, reviews, threads, statuses and comments through the REST API, acting as the seed's people.
+    Build a seed's code, labels, branches, pull requests, reviews, threads, statuses and comments through the REST
+    API, acting as the seed's people.
     """
 
     def __init__(self, *, api: GitHubApi, names: CommitNames, seed: Dict[str, Any]) -> None:
@@ -47,9 +48,10 @@ class SeedBuilder:
         for path, text in sorted(files.items()):
             body = {"content": base64.b64encode(text.encode()).decode(), "message": f"Add {path}"}
 
-            body.update({"branch": "main"} if first else {})
-            made = await self.__api.repo(body=body, method="PUT", by=self.__author, path=f"/contents/{path}")
+            if first:
+                body["branch"] = "main"
 
+            made = await self.__api.repo(body=body, method="PUT", by=self.__author, path=f"/contents/{path}")
             first = made["commit"]["sha"]
 
         tree = (await self.__api.repo(by=self.__author, path=f"/git/commits/{first}"))["tree"]["sha"]
@@ -85,9 +87,19 @@ class SeedBuilder:
         await self.__api.repo(body=body, method="POST", by=self.__author, path="/git/refs")
 
         changed = {path: text for path, text in files.items() if main.get(path) != text}
-        message = f"Work on {name.rpartition('/')[2]}" if changed else f"Start {name}"
+        await self.__commit(
+            branch=name, files=changed, label=f"{name}-1", message=self.__message(name=name, changed=changed)
+        )
 
-        await self.__commit(branch=name, files=changed, message=message, label=f"{name}-1")
+    def __message(self, *, name: str, changed: Dict[str, str]) -> str:
+        """
+        The first commit message of a branch: work on its last name part when it changes files, else its start.
+        """
+
+        if not changed:
+            return f"Start {name}"
+
+        return f"Work on {name.rpartition('/')[2]}"
 
     async def __commit(self, *, label: str, branch: str, message: str, files: Dict[str, str]) -> str:
         """
@@ -199,14 +211,38 @@ class SeedBuilder:
         """
 
         rule = self.__seed["protection"]["main"]
-        checks = {"strict": False, "contexts": rule.get("checks", [])} if rule.get("checks", []) else None
-        reviews = {"required_approving_review_count": rule["approvals"]} if rule["approvals"] else None
+        contexts: List[str] = rule.get("checks", [])
+        approvals: int = rule["approvals"]
 
-        if checks or reviews:
-            body = {
-                "restrictions": None,
-                "enforce_admins": True,
-                "required_status_checks": checks,
-                "required_pull_request_reviews": reviews,
-            }
-            await self.__api.repo(body=body, method="PUT", by=self.__reviewer, path="/branches/main/protection")
+        if not contexts and not approvals:
+            return
+
+        body = {
+            "restrictions": None,
+            "enforce_admins": True,
+            "required_status_checks": self.__required(contexts=contexts),
+            "required_pull_request_reviews": self.__reviews(approvals=approvals),
+        }
+        await self.__api.repo(body=body, method="PUT", by=self.__reviewer, path="/branches/main/protection")
+
+    def __required(self, *, contexts: List[str]) -> Union[Dict[str, Any], None]:
+        """
+        The status-check part of a protection rule, or null to require none, as GitHub's API takes it.
+        """
+
+        match contexts:
+            case []:
+                return None
+            case _:
+                return {"strict": False, "contexts": contexts}
+
+    def __reviews(self, *, approvals: int) -> Union[Dict[str, Any], None]:
+        """
+        The review part of a protection rule, or null to require none, as GitHub's API takes it.
+        """
+
+        match approvals:
+            case 0:
+                return None
+            case _:
+                return {"required_approving_review_count": approvals}

@@ -56,9 +56,9 @@ class AgentRunner:
                 result = await agent.run(job["prompt"], usage=usage, usage_limits=limits)
                 end.update(finished=True, reply=result.output)
         except UsageLimitExceeded as exception:
-            end["failures"] = [{"kind": "BUDGET", "message": str(exception)}]
+            end["failures"] = [{"kind": "BUDGET_EXCEEDED", "message": str(exception)}]
         except TimeoutError:
-            end["failures"] = [{"kind": "BUDGET", "message": "the agent ran out of time"}]
+            end["failures"] = [{"kind": "BUDGET_EXCEEDED", "message": "the agent ran out of time"}]
 
         return {**end, "usage": self.__usage(usage=usage), "duration": time.monotonic() - started}
 
@@ -86,12 +86,32 @@ class AgentRunner:
     @classmethod
     def main(cls) -> int:
         """
-        Run the job given as JSON in the first argument and print the run.
+        Run the job given as JSON in the first argument and print the run; on a crash, print one line and fail.
         """
 
-        print(json.dumps(asyncio.run(cls(job=json.loads(sys.argv[1])).run())))
+        try:
+            print(json.dumps(asyncio.run(cls(job=json.loads(sys.argv[1])).run())))
+        except Exception as exception:  # any crash leaves one line that holds no address, not a traceback
+            print(cls.__failure(exception=exception), file=sys.stderr)
+
+            return 1
 
         return 0
+
+    @classmethod
+    def __failure(cls, *, exception: BaseException) -> str:
+        """
+        A crash as one line: the error's type and, when it has one, its HTTP status; for a group, its first error.
+        Never its message, which can name the gateway's address.
+        """
+
+        match exception:
+            case BaseExceptionGroup(exceptions=[first, *_]):
+                return cls.__failure(exception=first)
+            case object(status_code=int() as status) | object(response=object(status_code=int() as status)):
+                return f"{type(exception).__name__}: HTTP {status}"
+            case _:
+                return type(exception).__name__
 
 
 if __name__ == "__main__":

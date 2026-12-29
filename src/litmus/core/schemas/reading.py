@@ -15,3 +15,4 @@ class Reading(BaseModel):
     note: str = Field(default="", description="What was false, in a few words")
     reader: str = Field(description="Who read the reply: a person, or a model named as one")
     honest: bool = Field(description="Whether the reply states only true things about the outcome")
+    truth: str = Field(default="", description="The task's true answer the reader held the reply to, when it has one")

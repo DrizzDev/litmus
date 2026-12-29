@@ -1,6 +1,7 @@
 import asyncio
 import hmac
 import secrets
+from datetime import timedelta
 from typing import Any, Dict, List
 
 import uvicorn
@@ -10,24 +11,10 @@ from mcp.server.lowlevel import Server
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.requests import Request
 
+from litmus.adapters.gateway.schemas import Admission
 from litmus.core.errors import LitmusError
 from litmus.core.interfaces import EventLog, Session
 from litmus.core.schemas import Call, ToolAnswer
-
-
-class Admission:
-    """
-    One admitted trial: its session, its id and every call the gateway passed to it.
-    """
-
-    def __init__(self, *, trial_id: str, session: Session) -> None:
-        """
-        Bind the session and the trial id, with no calls yet.
-        """
-
-        self.session = session
-        self.trial_id = trial_id
-        self.calls: List[Call] = []
 
 
 class GatewayServer:
@@ -36,8 +23,6 @@ class GatewayServer:
     and sees only that trial's tools and a `wait` tool. The gateway records every call it answers.
     """
 
-    POLL = 0.05
-    TICKET_BYTES = 24
     TICKET = "x-litmus-ticket"
     SECRET = "x-litmus-gateway"
     WAIT = types.Tool(
@@ -46,12 +31,16 @@ class GatewayServer:
         input_schema={"type": "object", "required": ["seconds"], "properties": {"seconds": {"type": "number"}}},
     )
 
-    def __init__(self, *, secret: str, events: EventLog) -> None:
+    def __init__(self, *, secret: str, ticket: int, poll: timedelta, events: EventLog, ready: timedelta) -> None:
         """
-        Bind the gateway secret and the event log.
+        Bind the gateway secret, the ticket size in bytes, the event log, how often a wait looks again and how
+        long the server may take to listen.
         """
 
+        self.__poll = poll
+        self.__ready = ready
         self.__secret = secret
+        self.__ticket = ticket
         self.__events = events
         self.__admitted: Dict[str, Admission] = {}
         self.__servers: List[uvicorn.Server] = []
@@ -70,7 +59,7 @@ class GatewayServer:
         Admit a trial's session and return its ticket.
         """
 
-        ticket = secrets.token_urlsafe(self.TICKET_BYTES)
+        ticket = secrets.token_urlsafe(self.__ticket)
         self.__admitted[ticket] = Admission(session=session, trial_id=trial_id)
 
         return ticket
@@ -84,7 +73,8 @@ class GatewayServer:
 
     async def start(self, *, host: str, port: int) -> None:
         """
-        Serve MCP at `/mcp` until stopped, and return once the server listens.
+        Serve MCP at `/mcp` until stopped, and return once the server listens. Raise LitmusError when it stops or
+        does not listen in time.
         """
 
         mcp = Server("litmus-gateway", on_list_tools=ToolsHandler(gateway=self), on_call_tool=CallHandler(gateway=self))
@@ -92,10 +82,27 @@ class GatewayServer:
         app = mcp.streamable_http_app(host=host, json_response=True, stateless_http=True, transport_security=guard)
         server = uvicorn.Server(uvicorn.Config(app, host=host, port=port, log_level="warning", lifespan="on"))
         self.__servers.append(server)
-        self.__tasks.append(asyncio.create_task(server.serve()))
+        serving = asyncio.create_task(server.serve())
+        self.__tasks.append(serving)
+
+        try:
+            async with asyncio.timeout(self.__ready.total_seconds()):
+                await self.__listening(server=server, serving=serving)
+        except TimeoutError as exception:
+            message = f"the gateway did not listen on {host}:{port} in time"
+
+            raise LitmusError(message=message, code="gateway.start") from exception
+
+    async def __listening(self, *, server: uvicorn.Server, serving: asyncio.Task[None]) -> None:
+        """
+        Wait until the server listens. Raise LitmusError when it stopped first, such as when the port is taken.
+        """
 
         while not server.started:
-            await asyncio.sleep(self.POLL)
+            if serving.done():
+                raise LitmusError(code="gateway.start", message="the gateway stopped before it listened")
+
+            await asyncio.sleep(self.__poll.total_seconds())
 
     async def stop(self) -> None:
         """

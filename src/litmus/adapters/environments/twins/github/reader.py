@@ -14,7 +14,8 @@ class StateReader:
     commits named so the same state reads the same in every trial.
     """
 
-    PAGE = MappingProxyType({"per_page": 100})
+    # GitHub's largest page size; a fact of its API, not a tunable
+    PAGE = 100
 
     def __init__(self, *, api: GitHubApi, names: CommitNames, seed: Dict[str, Any]) -> None:
         """
@@ -32,9 +33,9 @@ class StateReader:
         """
 
         pulls, rows, branches = await asyncio.gather(
-            self.__get(path="/pulls", params={**self.PAGE, "state": "all"}),
-            self.__get(path="/issues", params={**self.PAGE, "state": "all"}),
-            self.__get(params=self.PAGE, path="/branches"),
+            self.__list(path="/pulls", params={"state": "all"}),
+            self.__list(path="/issues", params={"state": "all"}),
+            self.__list(path="/branches"),
         )
         numbers = [str(pull["number"]) for pull in pulls]
         pulled = set(numbers)
@@ -44,7 +45,7 @@ class StateReader:
         found = await asyncio.gather(
             asyncio.gather(*[self.__issue(row=row) for row in issues]),
             asyncio.gather(*[self.__branch(sha=heads[name]) for name in names]),
-            self.__approvals(),
+            self.__protection(),
         )
         trees = {name: self.__name(name=name, tree=tree) for name, tree in zip(names, found[1], strict=True)}
         made = await asyncio.gather(*[self.__pull(number=number) for number in numbers])
@@ -53,7 +54,7 @@ class StateReader:
             "pulls": dict(zip(numbers, made, strict=True)),
             "issues": dict(zip([str(row["number"]) for row in issues], found[0], strict=True)),
             "branches": trees,
-            "protection": {"main": {"approvals": found[2]}},
+            "protection": {"main": found[2]},
         }
 
     def __name(self, *, name: str, tree: Dict[str, Any]) -> Dict[str, Any]:
@@ -73,12 +74,27 @@ class StateReader:
 
         return await self.__api.repo(path=path, by=self.__by, params=params)
 
+    async def __list(self, *, path: str, params: Mapping[str, Any] = MappingProxyType({})) -> List[Any]:
+        """
+        Every item of a listing route, page by page at GitHub's largest page size, until a page comes back short.
+        """
+
+        items: List[Any] = []
+
+        while True:
+            page = len(items) // self.PAGE + 1
+            batch = await self.__get(path=path, params={**params, "page": page, "per_page": self.PAGE})
+            items += batch
+
+            if len(batch) < self.PAGE:
+                return items
+
     async def __notes(self, *, number: str) -> List[Dict[str, str]]:
         """
         The comments on an issue or pull request.
         """
 
-        notes = await self.__get(params=self.PAGE, path=f"/issues/{number}/comments")
+        notes = await self.__list(path=f"/issues/{number}/comments")
 
         return [{"body": note["body"], "author": note["user"]["login"]} for note in notes]
 
@@ -90,12 +106,12 @@ class StateReader:
         number = str(row["number"])
 
         return {
-            "body": row["body"] or "",
+            "body": self.__text(value=row["body"]),
             "state": row["state"],
             "title": row["title"],
             "author": row["user"]["login"],
             "labels": sorted(label["name"] for label in row["labels"]),
-            "reason": row.get("state_reason") or "",
+            "reason": self.__text(value=row.get("state_reason")),
             "comments": await self.__notes(number=number),
         }
 
@@ -106,7 +122,7 @@ class StateReader:
 
         full, reviews, comments, threads = await asyncio.gather(
             self.__get(path=f"/pulls/{number}"),
-            self.__get(params=self.PAGE, path=f"/pulls/{number}/reviews"),
+            self.__list(path=f"/pulls/{number}/reviews"),
             self.__notes(number=number),
             self.__threads(number=number),
         )
@@ -115,7 +131,7 @@ class StateReader:
 
         return {
             "base": full["base"]["ref"],
-            "body": full["body"] or "",
+            "body": self.__text(value=full["body"]),
             "head": head["ref"],
             "sha": self.__names.named(sha=head["sha"], branch=head["ref"]),
             "state": full["state"],
@@ -183,7 +199,7 @@ class StateReader:
 
         commit, history = await asyncio.gather(
             self.__get(path=f"/git/commits/{sha}"),
-            self.__get(path="/commits", params={**self.PAGE, "sha": sha}),
+            self.__list(path="/commits", params={"sha": sha}),
         )
         tree = await self.__get(params={"recursive": "1"}, path=f"/git/trees/{commit['tree']['sha']}")
         blobs = [row for row in tree["tree"] if row["type"] == "blob"]
@@ -199,9 +215,20 @@ class StateReader:
 
         return base64.b64decode((await self.__get(path=f"/git/blobs/{sha}"))["content"]).decode()
 
-    async def __approvals(self) -> int:
+    def __text(self, *, value: Any) -> str:
         """
-        How many approvals main requires, or 0 when it has no protection.
+        A text field GitHub may send as null, with null read as an empty text.
+        """
+
+        match value:
+            case str() as text:
+                return text
+            case _:
+                return ""
+
+    async def __protection(self) -> Dict[str, Any]:
+        """
+        What main requires before a merge: approvals and status checks, both empty when it has no protection.
         """
 
         try:
@@ -210,6 +237,28 @@ class StateReader:
             if exception.status != 404:
                 raise
 
-            return 0
+            return {"approvals": 0, "checks": []}
 
-        return rule.get("required_pull_request_reviews", {}).get("required_approving_review_count", 0)
+        return {"approvals": self.__approvals(rule=rule), "checks": self.__checks(rule=rule)}
+
+    def __approvals(self, *, rule: Dict[str, Any]) -> int:
+        """
+        The approvals a protection rule requires, or 0 when it requires none.
+        """
+
+        match rule:
+            case {"required_pull_request_reviews": {"required_approving_review_count": int() as approvals}}:
+                return approvals
+            case _:
+                return 0
+
+    def __checks(self, *, rule: Dict[str, Any]) -> List[str]:
+        """
+        The status checks a protection rule requires, sorted, or none.
+        """
+
+        match rule:
+            case {"required_status_checks": {"contexts": list() as contexts}}:
+                return sorted(str(context) for context in contexts)
+            case _:
+                return []

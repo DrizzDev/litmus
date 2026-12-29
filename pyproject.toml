@@ -13,10 +13,11 @@ dependencies = [
   "structlog>=24.4",
   "fastmcp-slim>=4.2",
   "pydantic-settings>=2.6",
+  "python-dotenv>=1.0",
 ]
 
-[project.optional-dependencies]
-# The harness that runs inside each sandbox; installed here only to type-check it.
+[dependency-groups]
+# The harness that runs inside each sandbox. Each sandbox installs this group's versions from uv.lock.
 runner = ["pydantic-ai-slim[openai,mcp]==2.85.0"]
 dev = ["ruff>=0.8", "pyright>=1.1.390", "pre-commit>=4.0"]
 
@@ -37,7 +38,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["B", "E", "F", "I", "W", "C4", "ARG", "SIM", "TID"]
-ignore = ["B008", "E501"]
+ignore = ["B008"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["litmus"]

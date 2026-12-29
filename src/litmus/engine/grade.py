@@ -1,5 +1,6 @@
 from typing import Dict, List
 
+from litmus.core.errors import LitmusError
 from litmus.core.grading import Grader
 from litmus.core.interfaces import Store
 from litmus.core.schemas import Grade, Task
@@ -20,13 +21,16 @@ class GradeRun:
 
     async def grade(self, *, tasks: Dict[str, Task]) -> List[Grade]:
         """
-        Grade every record and return the grades.
+        Grade every record and return the grades. Raise LitmusError when a record's task is unknown.
         """
 
-        readings = await self.__store.readings()
+        readings, records = await self.__store.readings(), await self.__store.records()
+
+        if unknown := sorted({record.cell.task_id for record in records} - set(tasks)):
+            raise LitmusError(code="grade.task", message=f"the job has trials of unknown tasks {', '.join(unknown)}")
+
         grades = [
-            self.__grader.grade(record=record, readings=readings, task=tasks[record.cell.task_id])
-            for record in await self.__store.records()
+            self.__grader.grade(record=record, readings=readings, task=tasks[record.cell.task_id]) for record in records
         ]
 
         for grade in grades:

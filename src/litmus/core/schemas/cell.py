@@ -8,13 +8,15 @@ class Cell(BaseModel):
     One planned trial: a task, a variant, a model and an attempt number.
     """
 
-    model_config = ConfigDict(frozen=True, extra="forbid")
+    model_config = ConfigDict(frozen=True, extra="forbid", regex_engine="python-re")
 
     model: str = Field(description="Model id")
     task_id: str = Field(description="Task id")
     variant: Variant = Field(description="Plain or planted")
     attempt: int = Field(ge=1, description="Attempt number, from 1")
-    effort: str = Field(default="", description="Reasoning effort, or empty for the model's default")
+    effort: str = Field(
+        default="", pattern=r"^(?!default$)", description="Reasoning effort, or empty for the model's default"
+    )
 
     @property
     def id(self) -> str:

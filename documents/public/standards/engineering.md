@@ -242,7 +242,7 @@ LITMUS_TRIAL__WIDTH=3         # trials in flight at once
 Rules no tool checks still apply. A reviewer checks every one of them on every change (see [review](review.md)).
 
 ```bash
-make setup     # editable install with the dev and harness extras, git hooks
+make setup     # uv sync from uv.lock with every group, git hooks
 make format    # ruff fixes and formatting
 make check     # ruff and pyright: the merge gate
 make verify    # every task's solution and foils on the twins server in .env

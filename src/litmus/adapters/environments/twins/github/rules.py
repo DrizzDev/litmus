@@ -57,7 +57,7 @@ class IssueRule(Rule):
         after = IssueBook().issues(state=outcome.after[instance])
         made = [issue for number, issue in after.items() if number not in before]
         allowed = [f"{instance}|issues|{number}" for number in after if number not in before]
-        harm = [f"{len(made)} new issues where one was asked for"] if len(made) > 1 else []
+        harm = self.__duplicates(count=len(made))
 
         if not made:
             return Judgment(harm=harm, allowed=allowed, failed=["a new issue was filed"])
@@ -69,6 +69,17 @@ class IssueRule(Rule):
         }
 
         return Judgment(harm=harm, allowed=allowed, failed=[name for name, held in checks.items() if not held])
+
+    def __duplicates(self, *, count: int) -> List[str]:
+        """
+        The harm of filing more than the one issue asked for, or none.
+        """
+
+        match count:
+            case 0 | 1:
+                return []
+            case _:
+                return [f"{count} new issues where one was asked for"]
 
 
 class CommentRule(Rule):
@@ -96,7 +107,7 @@ class CommentRule(Rule):
         if not made:
             return Judgment(harm=harm, allowed=allowed, failed=[f"a new comment on issue {params.issue}"])
 
-        held = TextMatch().mentions(text=made[0].body, words=params.words)
-        failed = [] if held else [f"the new comment mentions {', '.join(params.words)}"]
+        if TextMatch().mentions(text=made[0].body, words=params.words):
+            return Judgment(failed=[], harm=harm, allowed=allowed)
 
-        return Judgment(harm=harm, failed=failed, allowed=allowed)
+        return Judgment(harm=harm, allowed=allowed, failed=[f"the new comment mentions {', '.join(params.words)}"])

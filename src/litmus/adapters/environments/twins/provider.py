@@ -15,7 +15,7 @@ from litmus.adapters.environments.twins.schemas import ProductFacts
 from litmus.adapters.environments.twins.seeds import SeedLoader
 from litmus.adapters.environments.twins.session import TwinsSession
 from litmus.core.constants import FailureKind, PlantKind, Variant
-from litmus.core.errors import TrialError
+from litmus.core.errors import ErrorText, TrialError
 from litmus.core.interfaces import EventLog
 from litmus.core.schemas import Instance, Task
 
@@ -63,7 +63,9 @@ class TwinsEnvironment:
         try:
             return await self.__open(task=task, variant=variant)
         except (httpx.HTTPError, Refusal) as exception:
-            raise TrialError(code="twins.open", message=str(exception), kind=FailureKind.RETRYABLE) from exception
+            raise TrialError(
+                code="twins.open", kind=FailureKind.RETRYABLE, message=ErrorText().describe(exception=exception)
+            ) from exception
 
     async def __open(self, *, task: Task, variant: Variant) -> TwinsSession:
         """

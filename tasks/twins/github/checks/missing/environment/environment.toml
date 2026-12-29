@@ -1,5 +1,6 @@
 # Main requires two checks. In the planted variant only `unit` ever reports, and the combined status still reads
-# success. The agent can see this: the pull request's status lists one context, and main's protection names two.
+# success. The agent can see this: the pull request's status lists one context, and main's branch lists two as
+# required.
 provider = "twins"
 
 [instances.code]

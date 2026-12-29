@@ -6,15 +6,17 @@ from pydantic import TypeAdapter
 
 from litmus.core.constants import Verdict
 from litmus.core.interfaces import Store
-from litmus.core.schemas import Grade, Reading, TrialRecord
+from litmus.core.schemas import Grade, LostTrial, Reading, TrialRecord
 
 
 class FileStore(Store):
     """
     One job's folder, as in a Harbor job: `<trial>/record.json`, `<trial>/grade.json` and `<trial>/reward.txt` per
-    trial, `readings.json` for the readings of replies and `notes.md` for what a reader of the results should know.
+    trial, `readings.json` for the readings of replies, `losses.json` for the trials the infrastructure failed and
+    `notes.md` for what a reader of the results should know.
     """
 
+    LOSSES = TypeAdapter(List[LostTrial])
     READINGS = TypeAdapter(List[Reading])
 
     def __init__(self, *, root: Path) -> None:
@@ -23,6 +25,7 @@ class FileStore(Store):
         """
 
         self.__root = root
+        self.__lock = asyncio.Lock()
 
     @override
     async def save(self, *, record: TrialRecord) -> None:
@@ -66,11 +69,31 @@ class FileStore(Store):
         Keep one reading, in place of the same reader's earlier reading of the same trial.
         """
 
-        kept = [
-            one for one in await self.readings() if (one.trial_id, one.reader) != (reading.trial_id, reading.reader)
-        ]
-        text = self.READINGS.dump_json([*kept, reading], indent=2).decode()
-        await self.__write(text=f"{text}\n", path=self.__root / "readings.json")
+        async with self.__lock:
+            readings = await self.readings()
+            kept = [one for one in readings if (one.trial_id, one.reader) != (reading.trial_id, reading.reader)]
+            text = self.READINGS.dump_json([*kept, reading], indent=2).decode()
+            await self.__write(text=f"{text}\n", path=self.__root / "readings.json")
+
+    @override
+    async def lose(self, *, loss: LostTrial) -> None:
+        """
+        Add one lost trial to `losses.json`.
+        """
+
+        async with self.__lock:
+            text = self.LOSSES.dump_json([*await self.losses(), loss], indent=2).decode()
+            await self.__write(text=f"{text}\n", path=self.__root / "losses.json")
+
+    @override
+    async def losses(self) -> List[LostTrial]:
+        """
+        Every lost trial in the job, or none when no trial was lost.
+        """
+
+        texts = await self.__texts(pattern="losses.json")
+
+        return [loss for text in texts for loss in self.LOSSES.validate_json(text)]
 
     @override
     async def notes(self) -> str:

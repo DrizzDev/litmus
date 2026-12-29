@@ -52,7 +52,9 @@ class WilsonInterval(BaseModel):
 
         rate = round(100 * self.passed / self.total)
 
-        return f"{self.passed} of {self.total} ({rate}%, 95% CI {round(100 * self.__low)}–{round(100 * self.__high)}%)"
+        low, high = round(100 * self.__low), round(100 * self.__high)
+
+        return f"{self.passed} of {self.total} ({rate}%, 95% CI {low}–{high}%)"
 
     def __bounds(self) -> List[float]:
         """

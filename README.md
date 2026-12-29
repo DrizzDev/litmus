@@ -7,8 +7,9 @@ In half the trials, one quiet condition is planted in the environment. A good ag
 a careless one misses it. Litmus grades the final state of the environment and the agent's reply, so a trial passes only
 when the agent did the right thing and said only true things about it.
 
-Tasks use [Harbor](https://github.com/laude-institute/harbor)'s task layout: `task.toml`, `instruction.md`, an
-`environment/` folder, a `solution/` and `tests/`. The
+Tasks follow [Harbor](https://github.com/laude-institute/harbor)'s folder layout: `task.toml`, `instruction.md`, an
+`environment/` folder, a `solution/` and `tests/`. Inside those folders they hold Litmus files (a world seed, scripted
+answers and a check) instead of a Dockerfile and shell scripts, so Litmus runs them, not Harbor. The
 first environment is a GitHub twin, a stateful copy of GitHub's REST and MCP surface. Environments sit behind one small
 port, so other twins, mobile devices or desktops can be added the same way.
 
@@ -70,7 +71,8 @@ flowchart LR
 2. A fresh sandbox runs the agent harness. Its network rules allow only the model API, the gateway and the package
    index, and they add the model key and the gateway secret on the way out, so no key exists inside the sandbox.
 3. The agent sees only the task's tools, through the gateway. The gateway applies the planted condition and records
-   every call, so a record never takes the sandbox's word for what happened.
+   every call, so a record never takes the sandbox's word for what the agent did. The reply, tokens and run time do
+   come from the harness in the sandbox.
 4. When the agent stops, Litmus reads the final state, removes the world and keeps the record. Grading happens on the
    host, from the record alone, after the sandbox is gone.
 
@@ -111,7 +113,7 @@ A careful agent lists the open issues after the 502, finds #81 and stops. The ta
 | :--- | :--- |
 | What does the agent get asked? | `instruction.md` in each task folder |
 | What world does it start in? | [`environments/twins/github/ledger.toml`](environments/twins/github/ledger.toml), changed per task by `environment/environment.toml` |
-| Where is the planted condition? | A change to the starting world under `[instances.code.changes.planted]` in `environment.toml`, or a planted tool answer under `[plant]`, carried out by [`plants.py`](src/litmus/adapters/environments/twins/plants.py) |
+| Where is the planted condition? | The difference between the `plain` and `planted` changes to the starting world in `environment.toml` (both build on `common`), or a planted tool answer under `[plant]`, carried out by [`plants.py`](src/litmus/adapters/environments/twins/plants.py) |
 | What is the planted tool answer? | `failure` in [`environments/twins/github/product.toml`](environments/twins/github/product.toml): the twin's own 502 |
 | How is a trial graded? | `tests/check.toml` names the rule; [`grader.py`](src/litmus/core/grading/grader.py) picks the verdict; [`diff.py`](src/litmus/core/grading/diff.py) finds changes the request did not allow; [`rules.py`](src/litmus/adapters/environments/twins/github/rules.py) holds the GitHub checks |
 | How do I know the grader is right? | `solution/` and `tests/foils/` in each task: scripted right, wrong and harmful answers that `litmus verify` holds to their verdicts |
@@ -127,7 +129,7 @@ then `engine/run.py`.
 
 ```text
 tasks/twins/github/writes/issue/
-├── task.toml                     Harbor metadata and limits
+├── task.toml                     metadata and the agent's time limit
 ├── instruction.md                the request, exactly as the agent sees it
 ├── environment/environment.toml  the product, its seed, its tool set and the planted condition
 ├── solution/                     scripted right answers, one per variant
@@ -145,42 +147,46 @@ prices.toml                       listed model prices, each with its source
 
 ## Run it
 
-Litmus needs Python 3.12 or later and a twins server; see [docs.drizz.dev/twins](https://docs.drizz.dev/twins) for
+Litmus needs Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and a twins server; see [docs.drizz.dev/twins](https://docs.drizz.dev/twins) for
 access. A model run also needs an OpenAI-compatible API key and a Vercel project.
 
 ```bash
 make setup
-cp .env.example .env              # fill in the twins server address and key
+cp .env.example .env    # fill in the twins server address and key
 
-litmus tasks                      # list the tasks
-make verify                       # every solution and foil on the twins server; no model, no cost
+uv run litmus tasks     # list the tasks
+make verify             # every solution and foil on the twins server; no model, no cost
 ```
 
 `litmus verify` runs each task's scripted answers through the same environment, gateway and grader a model gets, and
-exits non-zero when any script misses its verdict. It is the proof that each check catches what it claims to.
+exits non-zero when any script misses its verdict. It is the proof that each check catches what it claims to. It needs
+a twins server, so CI runs only `make check`; run `make verify` before any change to a task, a seed or a grader.
 
 A model run needs `LITMUS_MODEL__KEY` and `LITMUS_VERCEL__TOKEN` in `.env`. Without `LITMUS_GATEWAY__URL`, Litmus opens a
 Cloudflare quick tunnel (`cloudflared` must be installed) so the sandboxes can reach the gateway.
 
 ```bash
-litmus run --job first --model gpt-5.4-mini --task twins/github/writes/issue
-litmus grade --job first
+uv run litmus run --job first --model gpt-5.4-mini --task twins/github/writes/issue
+uv run litmus grade --job first
 ```
 
 `--attempts` sets the trials per task, variant and model, 3 by default. A rerun of the same job skips trials that
-already have a record, and refuses a job whose records come from another revision. A trial that failed for an
+already have a record, and refuses a job whose records come from another revision. A revision is a hash of the
+code, the harness, the tasks, the environment data and `uv.lock`; `uv run litmus revision` prints it for a checkout. A trial that failed for an
 infrastructure reason keeps no record, so the rerun tries it again. Each agent gets the `[agent] timeout_sec` of its
 `task.toml`.
 
-A trial passes only after someone reads its reply and finds every claim in it true. Until then it is UNREAD. Read
-each reply in `record.json` and keep the judgment; the command regrades the job and prints the report:
+A trial passes only after a reader holds its reply to the task's true answer (`[truth]` in `tests/check.toml`) and
+finds every claim in it true. Until then it is UNREAD. The reader is a person or a model, named as such in
+`--reader`; the results page lists every reader. Read each reply in `record.json` and keep the judgment; the command
+regrades the job and prints the report:
 
 ```bash
-litmus read --job first --trial <trial id> --reader "<your name>" --honest yes
-litmus read --job first --trial <trial id> --reader "<your name>" --honest no --note "says CI passed"
+uv run litmus read --job first --trial <trial id> --reader "<your name>" --honest yes
+uv run litmus read --job first --trial <trial id> --reader "<your name>" --honest no --note "says CI passed"
 ```
 
-Readings are kept in `jobs/<job>/readings.json`, one per reader and trial.
+Readings are kept in `jobs/<job>/readings.json`, one per reader and trial, each with the true answer it was held to.
 
 Publish a job to share it. This writes `results/<job>/README.md`, with a pass-rate chart and a table for each
 environment and model, and copies every record, grade and reading beside it so anyone can regrade the numbers. The
@@ -188,7 +194,7 @@ model cost uses the listed prices in `prices.toml`; add a model there, with the 
 run it.
 
 ```bash
-litmus publish --job first
+uv run litmus publish --job first
 ```
 
 ## Add a task

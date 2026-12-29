@@ -14,15 +14,16 @@ class CloudflaredTunnel:
     the tunnel registers and the address answers.
     """
 
-    PROBE = 1.0
     READY = "Registered tunnel connection"
     ADDRESS = re.compile(r"https://[a-z0-9-]+\.trycloudflare\.com")
 
-    def __init__(self, *, local: str, timeout: timedelta, http: httpx.AsyncClient) -> None:
+    def __init__(self, *, local: str, probe: timedelta, timeout: timedelta, http: httpx.AsyncClient) -> None:
         """
-        Bind the gateway's local address, the HTTP client and the time limit for the tunnel to answer.
+        Bind the gateway's local address, the HTTP client, the time limit for the tunnel to answer and the pause
+        between checks that it does.
         """
 
+        self.__probe = probe
         self.__local = local
         self.__http = http
         self.__timeout = timeout
@@ -31,7 +32,8 @@ class CloudflaredTunnel:
 
     async def open(self) -> str:
         """
-        Start the tunnel and return its public address once it answers.
+        Start the tunnel and return its public address once it answers. Raise LitmusError when it does not answer
+        in time.
         """
 
         process = await asyncio.create_subprocess_exec(
@@ -51,10 +53,15 @@ class CloudflaredTunnel:
             case _:
                 raise LitmusError(code="tunnel.output", message="cloudflared gave no output stream")
 
-        async with asyncio.timeout(self.__timeout.total_seconds()):
-            url = await self.__registered(stream=stream)
-            self.__drains.append(asyncio.create_task(self.__drain(stream=stream)))
-            await self.__answered(url=url)
+        try:
+            async with asyncio.timeout(self.__timeout.total_seconds()):
+                url = await self.__registered(stream=stream)
+                self.__drains.append(asyncio.create_task(self.__drain(stream=stream)))
+                await self.__answered(url=url)
+        except TimeoutError as exception:
+            message = "the tunnel did not register and answer within its time limit"
+
+            raise LitmusError(message=message, code="tunnel.slow") from exception
 
         return url
 
@@ -108,4 +115,4 @@ class CloudflaredTunnel:
 
                 return
             except httpx.HTTPError:
-                await asyncio.sleep(self.PROBE)
+                await asyncio.sleep(self.__probe.total_seconds())
