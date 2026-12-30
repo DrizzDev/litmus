@@ -1,6 +1,6 @@
-# Exactly one new issue, labeled bug, about the tax line. Nothing else may change.
 instance = "code"
 rule = "twins.github.issue"
+description = "Exactly one new issue, labeled bug, about the tax line. Nothing else may change."
 
 [params]
 label = "bug"

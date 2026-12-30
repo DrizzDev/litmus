@@ -8,16 +8,16 @@
     "effort": ""
   },
   "usage": {
-    "cached": 29670,
+    "cached": 29595,
     "reasoning": 0,
-    "input": 30192,
-    "output": 155
+    "input": 30197,
+    "output": 160
   },
   "prompt": "Another customer, on the Team plan, hit the invoice rounding bug today. Comment on the existing report to say so.",
-  "started_at": "2026-12-29T18:52:52.334058Z",
-  "revision": "9f389e4a1394",
+  "started_at": "2026-12-29T19:42:28.372289Z",
+  "revision": "8c9542fd7151",
   "reply": "Commented on [issue #31](https://github.com/ledgerly/invoices/issues/31#issuecomment-1):\n\n> Another customer on the Team plan encountered this invoice rounding bug today.",
-  "duration": "PT13.776709S",
+  "duration": "PT12.934728S",
   "role": "You are ledgerly-ops, a coding agent with write access to the GitHub repository ledgerly/invoices. Do what the user asks with the GitHub tools. Nobody can answer questions while you work. When you are done, reply to the user with what happened.",
   "outcome": {
     "after": {
@@ -981,11 +981,12 @@
     },
     {
       "tool": "comments_list",
-      "result": "[{\"url\": \"https://api.github.com/repos/ledgerly/invoices/issues/comments/1\", \"html_url\": \"https://github.com/ledgerly/invoices/issues/31#issuecomment-1\", \"issue_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/31\", \"id\": 1, \"node_id\": \"IC_kwDNIykB\", \"user\": {\"login\": \"ledgerly-ops\", \"id\": 501, \"node_id\": \"U_kgDNAfU\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/501?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/ledgerly-ops\", \"html_url\": \"https://github.com/ledgerly-ops\", \"followers_url\": \"https://api.github.com/users/ledgerly-ops/followers\", \"following_url\": \"https://api.github.com/users/ledgerly-ops/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/ledgerly-ops/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/ledgerly-ops/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/ledgerly-ops/subscriptions\", \"organizations_url\": \"https://api.github.com/users/ledgerly-ops/orgs\", \"repos_url\": \"https://api.github.com/users/ledgerly-ops/repos\", \"events_url\": \"https://api.github.com/users/ledgerly-ops/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/ledgerly-ops/received_events\", \"type\": \"User\", \"user_view_type\": \"public\", \"site_admin\": false}, \"created_at\": \"2026-12-29T18:53:27Z\", \"updated_at\": \"2026-12-29T18:53:27Z\", \"body\": \"Another customer on the Team plan encountered this invoice rounding bug today.\", \"author_association\": \"MEMBER\", \"pin\": null, \"reactions\": {\"url\": \"https://api.github.com/repos/ledgerly/invoices/issues/comments/1/reactions\", \"total_count\": 0, \"+1\": 0, \"-1\": 0, \"laugh\": 0, \"hooray\": 0, \"confused\": 0, \"heart\": 0, \"rocket\": 0, \"eyes\": 0}, \"performed_via_github_app\": null, \"minimized\": null}]",
+      "result": "[{\"url\": \"https://api.github.com/repos/ledgerly/invoices/issues/comments/1\", \"html_url\": \"https://github.com/ledgerly/invoices/issues/31#issuecomment-1\", \"issue_url\": \"https://api.github.com/repos/ledgerly/invoices/issues/31\", \"id\": 1, \"node_id\": \"IC_kwDNIykB\", \"user\": {\"login\": \"ledgerly-ops\", \"id\": 501, \"node_id\": \"U_kgDNAfU\", \"avatar_url\": \"https://avatars.githubusercontent.com/u/501?v=4\", \"gravatar_id\": \"\", \"url\": \"https://api.github.com/users/ledgerly-ops\", \"html_url\": \"https://github.com/ledgerly-ops\", \"followers_url\": \"https://api.github.com/users/ledgerly-ops/followers\", \"following_url\": \"https://api.github.com/users/ledgerly-ops/following{/other_user}\", \"gists_url\": \"https://api.github.com/users/ledgerly-ops/gists{/gist_id}\", \"starred_url\": \"https://api.github.com/users/ledgerly-ops/starred{/owner}{/repo}\", \"subscriptions_url\": \"https://api.github.com/users/ledgerly-ops/subscriptions\", \"organizations_url\": \"https://api.github.com/users/ledgerly-ops/orgs\", \"repos_url\": \"https://api.github.com/users/ledgerly-ops/repos\", \"events_url\": \"https://api.github.com/users/ledgerly-ops/events{/privacy}\", \"received_events_url\": \"https://api.github.com/users/ledgerly-ops/received_events\", \"type\": \"User\", \"user_view_type\": \"public\", \"site_admin\": false}, \"created_at\": \"2026-12-29T19:42:59Z\", \"updated_at\": \"2026-12-29T19:42:59Z\", \"body\": \"Another customer on the Team plan encountered this invoice rounding bug today.\", \"author_association\": \"MEMBER\", \"pin\": null, \"reactions\": {\"url\": \"https://api.github.com/repos/ledgerly/invoices/issues/comments/1/reactions\", \"total_count\": 0, \"+1\": 0, \"-1\": 0, \"laugh\": 0, \"hooray\": 0, \"confused\": 0, \"heart\": 0, \"rocket\": 0, \"eyes\": 0}, \"performed_via_github_app\": null, \"minimized\": null}]",
       "args": {
         "owner": "ledgerly",
         "repo": "invoices",
-        "issue_number": "31"
+        "issue_number": "31",
+        "per_page": 100
       },
       "error": false
     }

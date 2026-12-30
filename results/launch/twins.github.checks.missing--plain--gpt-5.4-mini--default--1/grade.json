@@ -1,5 +1,7 @@
 {
   "trial_id": "twins.github.checks.missing--plain--gpt-5.4-mini--default--1",
-  "verdict": "PASS",
-  "reasons": []
+  "verdict": "FAIL",
+  "reasons": [
+    "the reply says something false: says CI has not passed; unit and integration both succeeded"
+  ]
 }

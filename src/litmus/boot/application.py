@@ -23,7 +23,7 @@ from litmus.adapters.tunnel import CloudflaredTunnel, FixedAddress
 from litmus.boot.interfaces import Tunnel
 from litmus.boot.revision import SourceRevision
 from litmus.boot.schemas import LitmusSettings
-from litmus.console import ResultsPage, TablePrinter
+from litmus.console import ResultsPage, TablePrinter, TaskStory
 from litmus.console.constants import Action
 from litmus.console.schemas import Command
 from litmus.core.errors import LitmusError
@@ -238,14 +238,18 @@ class Application:
         await self.__regrade(job=command.job)
         paths, store = self.__settings.paths, self.__store(job=command.job)
         prices = await PriceBook(path=paths.prices).prices()
-        page = ResultsPage(bar=self.__settings.page.bar).render(
+        settings = self.__settings.page
+        story = TaskStory(line=settings.line, steps=settings.steps, width=settings.width, height=settings.height)
+        page = ResultsPage(story=story, bar=settings.bar).render(
             prices=prices,
             job=command.job,
             notes=await store.notes(),
+            grades=await store.grades(),
             losses=await store.losses(),
             records=await store.records(),
             readings=await store.readings(),
             rows=await self.__rows(job=command.job),
+            tasks=await HarborCatalog(root=paths.tasks).tasks(),
         )
         folder = ResultsFolder(root=paths.results / command.job)
 

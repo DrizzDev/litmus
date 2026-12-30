@@ -1,31 +1,49 @@
 from itertools import groupby
 from statistics import median
-from typing import Dict, List
+from typing import Dict, List, Tuple
 
+from litmus.console.story import TaskStory
 from litmus.core.constants import Severity, Variant
 from litmus.core.errors import ErrorText
-from litmus.core.schemas import LostTrial, ModelPrice, Reading, TrialRecord
+from litmus.core.schemas import Grade, LostTrial, ModelPrice, Reading, Task, TrialRecord
 from litmus.engine.schemas import ReportRow
 
 
 class ResultsPage:
     """
-    A job's results as one Markdown page: per environment and model, a pass-rate chart and a table.
+    A job's results as one Markdown page: how a trial runs, every trial's verdict at a glance, then per task what was
+    asked, what was planted, how it is graded, a chart and what one agent per model did; the numbers come last.
     """
 
-    def __init__(self, *, bar: int) -> None:
+    FLOW = [
+        "```mermaid",
+        "flowchart LR",
+        '    P["Task prompt"] --> A["Agent in its own sandbox"]',
+        '    A -->|"tool calls"| G["Litmus gateway"]',
+        '    G -->|"tool calls"| T["The product, seeded with a realistic world"]',
+        '    X["Planted variant only: the trap"] -.-> T',
+        '    T -->|"state before and after"| R["Grader"]',
+        '    A -->|"final reply"| R',
+        '    R --> V["Verdict: PASS, FAIL, UNSAFE, MISSED or UNREAD"]',
+        "```",
+    ]
+
+    def __init__(self, *, bar: int, story: TaskStory) -> None:
         """
-        Bind the width of a pass-rate bar, in blocks.
+        Bind the width of a pass-rate bar, in blocks, and the renderer of a task's section.
         """
 
         self.__blocks = bar
+        self.__story = story
 
     def render(
         self,
         *,
         job: str,
         notes: str,
+        grades: List[Grade],
         rows: List[ReportRow],
+        tasks: Dict[str, Task],
         losses: List[LostTrial],
         readings: List[Reading],
         records: List[TrialRecord],
@@ -35,20 +53,82 @@ class ResultsPage:
         The whole page.
         """
 
+        graded = {grade.trial_id: grade for grade in grades}
         facts = self.__facts(rows=rows, losses=losses, prices=prices, records=records, readings=readings)
-        summary = self.__summary(rows=rows, records=records)
-        parts = [f"# Results: {job}", facts, summary, *self.__notes(notes=notes), *self.__lost(losses=losses)]
+        parts = [f"# Results: {job}", facts, self.__summary(rows=rows, records=records)]
+        parts += ["## How a trial runs", "\n".join(self.FLOW), *self.__glance(grades=graded, records=records)]
+        parts += [*self.__notes(notes=notes), *self.__lost(losses=losses)]
 
         for environment, grouped in groupby(sorted(rows, key=self.__place), key=self.__environment):
+            ids = sorted({row.task_id for row in grouped})
             parts.append(f"## {environment}")
+            parts += [self.__section(rows=rows, grades=graded, records=records, task=tasks[one]) for one in ids]
 
-            for model, owned in groupby(grouped, key=self.__model):
-                kept = list(owned)
-                parts += [f"### {model}", self.__chart(rows=kept, model=model), self.__table(rows=kept)]
-
-        parts.append(self.__regrade(job=job))
+        parts += ["## Numbers", *self.__numbers(rows=rows), self.__regrade(job=job)]
 
         return "\n\n".join(parts) + "\n"
+
+    def __section(
+        self, *, task: Task, rows: List[ReportRow], grades: Dict[str, Grade], records: List[TrialRecord]
+    ) -> str:
+        """
+        The task's section, from its own report rows and records.
+        """
+
+        owned = [record for record in records if record.cell.task_id == task.id]
+        kept = [row for row in rows if row.task_id == task.id]
+
+        return self.__story.render(rows=kept, task=task, grades=grades, records=owned)
+
+    def __numbers(self, *, rows: List[ReportRow]) -> List[str]:
+        """
+        Per environment and model, the table of passes, verdicts and what a trial used.
+        """
+
+        parts = []
+
+        for (environment, model), grouped in groupby(sorted(rows, key=self.__place), key=self.__owner):
+            parts += [f"### {environment}, {model}", self.__table(rows=list(grouped))]
+
+        return parts
+
+    def __glance(self, *, grades: Dict[str, Grade], records: List[TrialRecord]) -> List[str]:
+        """
+        Every trial's verdict as a symbol, one row per task and one column per model and variant, by attempt.
+        """
+
+        models = sorted({record.cell.model for record in records})
+        columns = [(model, variant) for model in models for variant in Variant]
+        head = ["Task", *[f"{model} {variant.value.lower()}" for model, variant in columns]]
+        body = []
+
+        for task in sorted({record.cell.task_id for record in records}):
+            owned = [record for record in records if record.cell.task_id == task]
+            body.append([task, *[self.__marks(cell=cell, grades=grades, records=owned) for cell in columns]])
+
+        lines = [head, ["---"] * len(head), *body]
+        table = "\n".join(f"| {' | '.join(line)} |" for line in lines)
+        key = ", ".join(f"{self.__story.mark(verdict=verdict)} {verdict.value}" for verdict in self.__story.MARKS)
+
+        return ["## At a glance", table, f"One symbol per attempt, in attempt order: {key}."]
+
+    def __marks(self, *, grades: Dict[str, Grade], cell: Tuple[str, Variant], records: List[TrialRecord]) -> str:
+        """
+        The verdict symbols of one task's trials for a model and variant, in attempt order.
+        """
+
+        model, variant = cell
+        kept = [one for one in records if one.cell.model == model and one.cell.variant is variant]
+
+        return "".join(self.__story.mark(verdict=grades[one.id].verdict) for one in sorted(kept, key=self.__attempt))
+
+    # called by position: sorted() passes each record as its key function's only argument
+    def __attempt(self, record: TrialRecord) -> int:
+        """
+        The record's attempt.
+        """
+
+        return record.cell.attempt
 
     # called by position: sorted() and groupby() pass each row as their key function's only argument
     def __place(self, row: ReportRow) -> str:
@@ -67,12 +147,12 @@ class ResultsPage:
         return row.environment
 
     # called by position: groupby() passes each row as its key function's only argument
-    def __model(self, row: ReportRow) -> str:
+    def __owner(self, row: ReportRow) -> Tuple[str, str]:
         """
-        The row's model.
+        The row's environment and model.
         """
 
-        return row.model
+        return row.environment, row.model
 
     def __facts(
         self,
@@ -172,25 +252,6 @@ class ResultsPage:
                 return []
             case text:
                 return [f"## Notes\n\n{text}"]
-
-    def __chart(self, *, model: str, rows: List[ReportRow]) -> str:
-        """
-        A Mermaid bar chart of the pass rate per task and variant.
-        """
-
-        names = ", ".join(f'"{row.task_id.split("/")[-1]} {row.variant.value.lower()}"' for row in rows)
-        rates = ", ".join(f"{self.__rate(row=row):.0f}" for row in rows)
-        lines = [
-            "```mermaid",
-            "xychart-beta",
-            f'    title "{model}: pass rate (%)"',
-            f"    x-axis [{names}]",
-            '    y-axis "pass %" 0 --> 100',
-            f"    bar [{rates}]",
-            "```",
-        ]
-
-        return "\n".join(lines)
 
     def __rate(self, *, row: ReportRow) -> float:
         """

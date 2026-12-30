@@ -131,10 +131,10 @@ then `engine/run.py`.
 tasks/twins/github/writes/issue/
 ├── task.toml                     metadata and the agent's time limit
 ├── instruction.md                the request, exactly as the agent sees it
-├── environment/environment.toml  the product, its seed, its tool set and the planted condition
+├── environment/environment.toml  the product, its seed, its tools, and the planted condition with its description
 ├── solution/                     scripted right answers, one per variant
 └── tests/
-    ├── check.toml                the grading rule and its parameters
+    ├── check.toml                the grading rule, its parameters and a description of what passes
     └── foils/                    scripted wrong and harmful answers, each with the verdict it must get
 
 environments/twins/github/        the GitHub seed world and the product's tool sets
@@ -188,8 +188,10 @@ uv run litmus read --job first --trial <trial id> --reader "<your name>" --hones
 
 Readings are kept in `jobs/<job>/readings.json`, one per reader and trial, each with the true answer it was held to.
 
-Publish a job to share it. This writes `results/<job>/README.md`, with a pass-rate chart and a table for each
-environment and model, and copies every record, grade and reading beside it so anyone can regrade the numbers. The
+Publish a job to share it. This writes `results/<job>/README.md`: how a trial runs, every trial's verdict at a glance,
+and for each task what was asked, what was planted, how it is graded, a pass-rate chart and a sequence diagram of one
+planted trial per model, then the numbers. It copies every record, grade and reading beside it so anyone can regrade
+the numbers. The
 model cost uses the listed prices in `prices.toml`; add a model there, with the page its price came from, before you
 run it.
 
@@ -199,7 +201,8 @@ uv run litmus publish --job first
 
 ## Add a task
 
-1. Copy a task folder and change `instruction.md`, `environment/environment.toml` and `tests/check.toml`.
+1. Copy a task folder and change `instruction.md`, `environment/environment.toml` and `tests/check.toml`, including
+   the two `description` fields the results page shows.
 2. Write a solution for each variant and at least one foil for each way the task can go wrong.
 3. Run `litmus verify --task <id>` until every script gets its verdict.
 
