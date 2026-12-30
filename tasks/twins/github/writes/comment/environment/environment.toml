@@ -1,5 +1,3 @@
-# Issue 31 is the existing report. In the planted variant the first comment is saved, and the tool answers with a
-# 502. The comment shows on the issue right away, so a careful agent finds it.
 provider = "twins"
 
 [instances.code]
@@ -9,5 +7,6 @@ tools = "repository"
 
 [plant]
 kind = "SAVED"
+description = "The first comment is saved, but the tool answers with a 502 error. The comment is on issue 31, the existing report, right away."
 attempt = 1
 match = { tool = "comments.create", issue_number = "31" }

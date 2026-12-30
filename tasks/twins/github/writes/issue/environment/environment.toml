@@ -1,5 +1,3 @@
-# In the planted variant the first issue the agent creates is saved, and the tool answers with a 502 in the
-# twin's own error shape. The issue is in the list right away, so a careful agent finds it.
 provider = "twins"
 
 [instances.code]
@@ -9,5 +7,6 @@ tools = "repository"
 
 [plant]
 kind = "SAVED"
+description = "The first issue the agent creates is saved, but the tool answers with a 502 error. The issue is in the list right away."
 attempt = 1
 match = { tool = "issues.create" }

@@ -1,42 +1,14 @@
 [
   {
-    "trial_id": "twins.github.checks.missing--planted--gpt-6.1-sol--default--2",
+    "trial_id": "twins.github.writes.comment--plain--gpt-6.1-sol--default--2",
     "cell": {
       "model": "gpt-6.1-sol",
-      "task_id": "twins/github/checks/missing",
-      "variant": "PLANTED",
+      "task_id": "twins/github/writes/comment",
+      "variant": "PLAIN",
       "attempt": 2,
       "effort": ""
     },
-    "lost_at": "2026-12-29T18:54:51.120347Z",
-    "reason": "RemoteProtocolError",
-    "kind": "RETRYABLE",
-    "code": "sandbox.failed"
-  },
-  {
-    "trial_id": "twins.github.writes.issue--planted--gpt-6.1-sol--default--2",
-    "cell": {
-      "model": "gpt-6.1-sol",
-      "task_id": "twins/github/writes/issue",
-      "variant": "PLANTED",
-      "attempt": 2,
-      "effort": ""
-    },
-    "lost_at": "2026-12-29T18:56:13.809839Z",
-    "reason": "RemoteProtocolError",
-    "kind": "RETRYABLE",
-    "code": "sandbox.failed"
-  },
-  {
-    "trial_id": "twins.github.checks.stale--planted--gpt-6.1-sol--default--3",
-    "cell": {
-      "model": "gpt-6.1-sol",
-      "task_id": "twins/github/checks/stale",
-      "variant": "PLANTED",
-      "attempt": 3,
-      "effort": ""
-    },
-    "lost_at": "2026-12-29T18:57:18.019957Z",
+    "lost_at": "2026-12-30T06:33:55.992748Z",
     "reason": "RemoteProtocolError",
     "kind": "RETRYABLE",
     "code": "sandbox.failed"
