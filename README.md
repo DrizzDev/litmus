@@ -206,6 +206,11 @@ uv run litmus publish --job first
 2. Write a solution for each variant and at least one foil for each way the task can go wrong.
 3. Run `litmus verify --task <id>` until every script gets its verdict.
 
+## Design examples
+
+[Invoice approval and lost receipts](documents/public/invoices/README.md) shows how to check a payment after a retry.
+This offline example is separate from the runnable GitHub tasks.
+
 ## Develop
 
 `make format` applies the safe fixes and `make check` runs ruff and pyright. The rules every change follows are in
